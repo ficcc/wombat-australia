@@ -91,11 +91,11 @@ async function cards(): Promise<void> {
       const g = canvas.getContext('2d')!;
       g.scale(sharp, sharp);
       paint(g, { w, h, p: STILL_AT[id as keyof typeof STILL_AT]!, time: 20, calm: true });
-      return [id, canvas.toDataURL('image/jpeg', 0.72).split(',')[1]!] as const;
+      return [id, canvas.toDataURL('image/webp', 0.6).split(',')[1]!] as const;
     });
   }, '/src/chapters.ts');
   for (const [id, data] of made) {
-    const path = `site/src/front/cards/${id}.jpg`;
+    const path = `site/src/front/cards/${id}.webp`;
     writeFileSync(path, Buffer.from(data, 'base64'));
     console.log(path, `${Math.round(statSync(path).size / 1024)} KB`);
   }

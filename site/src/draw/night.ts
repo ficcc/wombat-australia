@@ -57,14 +57,19 @@ export function drawGum(g: Ctx, x: number, y: number, tall: number, seed: number
   const { tree } = hourOf(day);
   const random = scatter(seed);
   g.strokeStyle = tree; g.lineCap = 'round';
-  const lean = (random() - 0.5) * tall * 0.16;
+  const lean = (random() - 0.5) * tall * 0.2;
   const limb = (x0: number, y0: number, x1: number, y1: number, wide: number) => { g.lineWidth = Math.max(1, wide); g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(mix(x0, x1, 0.2), mix(y0, y1, 0.6), x1, y1); g.stroke(); };
-  const fork = [x + lean, y - tall * 0.48] as const;
-  limb(x, y, ...fork, tall * 0.055);
-  const heads = Array.from({ length: 4 }, (_, i) => [x + lean + (i - 1.5) * tall * 0.17 + (random() - 0.5) * tall * 0.08, y - tall * mix(0.7, 0.98, random())] as const);
-  for (const [hx, hy] of heads) limb(...fork, hx, hy, tall * 0.026);
+  const fork = [x + lean, y - tall * 0.42] as const;
+  limb(x, y, ...fork, tall * 0.05);
+  // Loose heads of leaves at different heights, with sky between them. Not one flat roof.
+  const heads = Array.from({ length: 5 }, (_, i) => [x + lean + (i - 2) * tall * 0.1 + (random() - 0.5) * tall * 0.1, y - tall * (0.92 - Math.abs(i - 2) * 0.13 + (random() - 0.5) * 0.12), tall * mix(0.075, 0.115, random())] as const);
+  for (const [hx, hy] of heads) limb(...fork, hx, hy, tall * 0.022);
   g.fillStyle = tree;
-  for (const [hx, hy] of heads) for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(hx + (random() - 0.5) * tall * 0.2, hy + (random() - 0.6) * tall * 0.13, tall * mix(0.07, 0.13, random()), tall * mix(0.035, 0.065, random()), (random() - 0.5) * 0.5, 0, TAU); g.fill(); }
+  // Many small leaves that hang down.
+  for (const [hx, hy, size] of heads) for (let i = 0; i < 16; i++) {
+    const [way, out] = [random() * TAU, size * Math.sqrt(random())];
+    g.beginPath(); g.ellipse(hx + Math.cos(way) * out, hy + Math.sin(way) * out * 0.8, tall * mix(0.014, 0.026, random()), tall * mix(0.03, 0.055, random()), (random() - 0.5) * 1.3, 0, TAU); g.fill();
+  }
 }
 
 /** A row of far trees along the horizon. */

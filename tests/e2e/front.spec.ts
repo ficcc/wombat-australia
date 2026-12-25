@@ -445,6 +445,21 @@ test('with less motion nothing moves by itself, and an action shows its result a
   expect((await page.screenshot()).toString('base64') === opened).toBe(true);
 });
 
+test('on a device that draws only three pictures a second, what it does can still be seen, and ends', async ({ page }) => {
+  test.slow();
+  await page.addInitScript(() => {
+    window.requestAnimationFrame = (draw) => window.setTimeout(() => draw(performance.now()), 330);
+    window.cancelAnimationFrame = (which) => window.clearTimeout(which);
+  });
+  await openWombat(page);
+  await openFirst(page);
+  await page.getByRole('button', { name: 'Sniff' }).click();
+  await expect(page.locator('#plain')).toHaveAttribute('data-doing', 'nose');
+  const from = await number(page, 'frames');
+  await expect(page.locator('#plain')).toHaveAttribute('data-doing', '', within(60_000));
+  expect(await number(page, 'frames') - from).toBeGreaterThan(8);
+});
+
 test('the dots are on it from the moment they appear', async ({ page }) => {
   await page.addInitScript(() => {
     new MutationObserver((_, me) => {

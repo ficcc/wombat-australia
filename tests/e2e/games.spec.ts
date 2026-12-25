@@ -215,6 +215,26 @@ test('a wrong male shows how many stripes he has, and “None of them” is only
 
 /* ---- Coming and going ---- */
 
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`a phone that is turned shows the same game, in its right shape, before anybody touches it${reducedMotion === 'reduce' ? ', with less motion too' : ''}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'computers do not turn');
+    test.slow();
+    await page.emulateMedia({ reducedMotion });
+    await openStory(page);
+    for (const id of IDS) {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.waitForTimeout(400);
+      await toGame(page, id);
+      for (const [width, height] of [[812, 375], [375, 812]] as const) {
+        await page.setViewportSize({ width, height });
+        const pad = page.locator(`#${id}-pad`);
+        await expect(pad, `${id} at ${width}`).toBeInViewport({ ratio: 0.3 });
+        await expect.poll(() => pad.evaluate((c: HTMLCanvasElement) => Math.abs(c.width / c.height - c.clientWidth / c.clientHeight)), `${id} at ${width}`).toBeLessThan(0.02);
+      }
+    }
+  });
+}
+
 test('a game left half way waits, and a phone that is turned keeps it', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'computers do not turn');
   test.slow();

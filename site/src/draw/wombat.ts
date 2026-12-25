@@ -35,13 +35,15 @@ export interface Pose {
 /** A northern hairy-nosed wombat from the side. In its own numbers it is 100 long, and the ground is 0. */
 export function drawWombat(g: Ctx, { x, y, long, face = 1, step = 0, walk = 0, nose = 0, tone = NIGHT, collar, pouch = 0, young, shut, shine, tilt = 0 }: Pose): void {
   const fine = long > 70;
+  /** Whoever fades in does so as a whole. */
+  const there = g.globalAlpha;
   g.save();
   g.translate(x, y);
   g.rotate(tilt);
   g.scale((long / 100) * face, long / 100);
   const bob = Math.sin(step * TAU * 2) * 1.1 * walk;
 
-  const leg = (hip: number, wide: number, phase: number, colour: string) => {
+  const leg = (hip: number, wide: number, phase: number, colour: string | CanvasGradient) => {
     const swing = Math.sin(step * TAU + phase) * 8 * walk;
     const lift = Math.max(0, Math.cos(step * TAU + phase)) * 4 * walk;
     g.fillStyle = colour;
@@ -86,16 +88,19 @@ export function drawWombat(g: Ctx, { x, y, long, face = 1, step = 0, walk = 0, n
     // Short hairs along the back and the side.
     g.lineWidth = 0.7; g.lineCap = 'round';
     for (let i = 0; i < 46; i++) {
-      const [u, v] = [(i * 0.618) % 1, (i * 0.381) % 1];
+      const [u, v] = [(i * 0.7549) % 1, (i * 0.5698) % 1];
       const [hx, hy] = [mix(-44, 18, u), mix(-50, -16, v) + Math.abs(u - 0.5) * 8 + bob];
       g.strokeStyle = v < 0.45 ? tone.back : tone.dark;
-      g.globalAlpha = v < 0.45 ? 0.5 : 0.22;
+      g.globalAlpha = there * (v < 0.45 ? 0.5 : 0.22);
       g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx - 3.4, hy + 1.6); g.stroke();
     }
-    g.globalAlpha = 1;
+    g.globalAlpha = there;
   }
-  leg(21, 11.5, 0, tone.fur);
-  leg(-28, 13, Math.PI, tone.fur);
+  // The near legs grow out of the body, without an edge.
+  const near = g.createLinearGradient(0, -25, 0, -11);
+  near.addColorStop(0, `${tone.fur}00`); near.addColorStop(1, tone.fur);
+  leg(21, 11.5, 0, near);
+  leg(-28, 13, Math.PI, near);
 
   // The head turns at the neck.
   const big = young ? 1.22 : 1;
@@ -135,9 +140,9 @@ export function drawWombat(g: Ctx, { x, y, long, face = 1, step = 0, walk = 0, n
   }
   // The dark patch round the eye.
   g.fillStyle = tone.dark;
-  g.globalAlpha = 0.45;
+  g.globalAlpha = there * 0.45;
   g.beginPath(); g.ellipse(11.5, -4.4, 5, 4, 0.2, 0, TAU); g.fill();
-  g.globalAlpha = 1;
+  g.globalAlpha = there;
   if (shut) {
     g.strokeStyle = tone.eye; g.lineWidth = 1.3; g.beginPath(); g.arc(11.7, -5.4, 2.6, 0.4, 2.7); g.stroke();
   } else {

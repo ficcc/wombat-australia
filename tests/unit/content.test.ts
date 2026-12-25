@@ -86,7 +86,7 @@ test('the front page says how we know every part, in order', () => { expect(whys
 
 test('there are seven chapter pictures, and no two are the same', () => {
   const names = readdirSync('site/src/front/cards').filter((f) => !f.startsWith('wombat-'));
-  expect(names.sort()).toEqual(CHAPTERS.map((c) => `${c.id}.jpg`).sort());
+  expect(names.sort()).toEqual(CHAPTERS.map((c) => `${c.id}.webp`).sort());
   expect(new Set(names.map((f) => readFileSync(`site/src/front/cards/${f}`, 'latin1'))).size).toBe(7);
   for (const name of names) expect(page('index')).toContain(`./src/front/cards/${name}`);
 });
