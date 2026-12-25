@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wombat who moved in</title>
+<meta name="description" content="Meet a 3D wombat and find out what each part does, then follow the true story of one who was moved to a new home. For ages 7 to 12. Free, with a source for every fact.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1a1018">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<script type="module" src="./src/front.ts"></script>
+</head>
+<body>
+<main>
+  <section id="meet" aria-label="A wombat to explore">
+    <div id="plain-stage">
+      <picture id="plain-still"><source media="(max-width: 1100px) and (orientation: portrait)" srcset="./src/front/cards/wombat-phone.jpg"><img src="./src/front/cards/wombat-computer.jpg" alt="A wombat in front of its burrow, on red earth at dusk"></picture>
+      <nav id="menu" aria-label="Main"><a href="story.html">The story</a> <a href="#chapters">Games</a> <a href="sources.html">Sources</a></nav>
+      <div id="intro">
+        <h1>Meet the wombat.</h1>
+        <p>Once there were only 35 left of his kind. This is the true story of one who got a new home.</p>
+        <a class="go" href="story.html">Follow him there</a>
+      </div>
+    </div>
+    <ul id="parts">
+      <li data-part="nose" data-act="Sniff"><h2>Nose</h2><p>It does not see well, but it smells and hears very well. Its broad nose has fine whiskers round it.</p><div data-why="nose"></div></li>
+      <li data-part="ears" data-act="Listen"><h2>Ears</h2><p>Long and pointed. There are three kinds of wombat, and the bare-nosed one has shorter ears.</p><div data-why="ears"></div></li>
+      <li data-part="claws" data-act="Dig"><h2>Front claws</h2><p>It digs with its front paws and kicks the sand back. Then it walks out backwards and pushes the sand away.</p><div data-why="claws"></div></li>
+      <li data-part="legs" data-act="Run"><h2>Legs</h2><p>Short, but fast. Over a short distance a wombat can run at 40 kilometres an hour.</p><div data-why="legs"></div></li>
+      <li data-part="fur"><h2>Fur</h2><p>Soft and greyish, with darker patches round the eyes.</p><div data-why="fur"></div></li>
+      <li data-part="behind" data-act="Walk"><h2>Behind</h2><p>When it walks, its behind sways from side to side.</p><div data-why="behind"></div></li>
+    </ul>
+  </section>
+  <section id="chapters">
+    <h2>The wombat who moved in, in seven chapters</h2>
+    <ul class="tiles" id="chapter-cards">
+      <li><img src="./src/front/cards/few.jpg" alt="" width="640" height="360" loading="lazy"><h3><a href="story.html#few">1. Only 35 left</a></h3><p>All of them in one place.</p></li>
+      <li><img src="./src/front/cards/second.jpg" alt="" width="640" height="360" loading="lazy"><h3><a href="story.html#second">2. A second home</a></h3><p>Burrows, water, and a plane.</p><a class="go" href="story.html#dig">Dig a burrow</a></li>
+      <li><img src="./src/front/cards/quiet.jpg" alt="" width="640" height="360" loading="lazy"><h3><a href="story.html#quiet">3. Then it goes quiet</a></h3><p>They need a new male.</p><a class="go" href="story.html#trap">Find the shut trap</a></li>
+      <li><img src="./src/front/cards/nine.jpg" alt="" width="640" height="360" loading="lazy"><h3><a href="story.html#nine">4. His busy night</a></h3><p>Nine burrows before morning.</p><a class="go" href="story.html#visit">Beat the sunrise</a></li>
+      <li><img src="./src/front/cards/pouch.jpg" alt="" width="640" height="360" loading="lazy"><h3><a href="story.html#pouch">5. Something in a pouch</a></h3><p>A camera sees it first.</p><a class="go" href="story.html#watch">Watch the videos</a></li>
+      <li><img src="./src/front/cards/where.jpg" alt="" width="640" height="360" loading="lazy"><h3><a href="story.html#where">6. Where is he now?</a></h3><p>The news stops.</p></li>
+      <li><img src="./src/front/cards/more.jpg" alt="" width="640" height="360" loading="lazy"><h3><a href="story.html#more">7. A new little one</a></h3><p>And a question.</p><a class="go" href="story.html#father">Find the father</a></li>
+    </ul>
+  </section>
+  <section id="curious">
+    <h2>More for curious people</h2>
+    <ul>
+      <li><a href="sources.html">Sources</a><p>Where every fact comes from.</p></li>
+      <li><a href="https://ficcc.github.io/platypus-australia/">Meet a platypus who went home</a><p>Another true story, in the ponds.</p></li>
+      <li><a href="https://ficcc.github.io/humpbacks-australia/">Meet a whale who swam 6,200 km</a><p>And one more, out at sea.</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

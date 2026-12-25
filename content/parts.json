@@ -1,0 +1,119 @@
+{
+  "nose": {
+    "facts": [
+      {
+        "id": "nose-smell",
+        "text": "Northern hairy-nosed wombats see poorly. Smell and hearing are their strongest senses.",
+        "authors": "The Wombat Foundation",
+        "title": "Wombats",
+        "url": "https://www.wombatfoundation.com.au/wombats/",
+        "where": "19 Fast Facts about Wombats",
+        "label": "Conservation group",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "nose-whiskers",
+        "text": "A northern hairy-nosed wombat has a broad muzzle with fine whiskers round it.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "About northern hairy-nosed wombats",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/about-northern-hairy-nosed-wombats",
+        "where": "Northern hairy-nosed wombat",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "We made up the way it sniffs."
+  },
+  "ears": {
+    "facts": [
+      {
+        "id": "ears-long",
+        "text": "The ears of a northern hairy-nosed wombat are longer and more pointed than those of a bare-nosed wombat.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "About northern hairy-nosed wombats",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/about-northern-hairy-nosed-wombats",
+        "where": "Northern hairy-nosed wombat",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "We made up how the ears turn when it listens."
+  },
+  "claws": {
+    "facts": [
+      {
+        "id": "claws-dig",
+        "text": "Wombats dig with their front paws and kick the loose sand behind them. Then they walk out backwards and push the sand away.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "About northern hairy-nosed wombats",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/about-northern-hairy-nosed-wombats",
+        "where": "What does a northern hairy-nosed wombat burrow look like?",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "The sand that flies in the picture is our drawing."
+  },
+  "legs": {
+    "facts": [
+      {
+        "id": "legs-fast",
+        "text": "A wombat can run at up to 40 kilometres an hour over a short distance.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "About northern hairy-nosed wombats",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/about-northern-hairy-nosed-wombats",
+        "where": "What is a wombat and where can they be found?",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "Our 3D wombat runs much more slowly than that, so that you can see its legs."
+  },
+  "fur": {
+    "facts": [
+      {
+        "id": "fur-soft",
+        "text": "Northern hairy-nosed wombats have softer fur than bare-nosed wombats.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "About northern hairy-nosed wombats",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/about-northern-hairy-nosed-wombats",
+        "where": "Northern hairy-nosed wombat",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "fur-grey",
+        "text": "The fur of a northern hairy-nosed wombat is soft and greyish, with faint black patches round the eyes.",
+        "authors": "Queensland Government",
+        "year": 2024,
+        "title": "Northern hairy-nosed wombat",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat",
+        "where": "Characteristics",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "We made the 3D wombat ourselves, with sums. We chose its fur, its colours and the plain that it stands on. It is not a copy of a real animal."
+  },
+  "behind": {
+    "facts": [
+      {
+        "id": "behind-sways",
+        "text": "When a wombat walks, its behind sways from side to side.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "About northern hairy-nosed wombats",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/about-northern-hairy-nosed-wombats",
+        "where": "What is a wombat and where can they be found?",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "How far it sways is our guess."
+  }
+}

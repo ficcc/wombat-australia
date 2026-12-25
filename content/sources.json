@@ -1,0 +1,73 @@
+[
+  {
+    "id": "queensland",
+    "name": "Queensland Government",
+    "use": "Its rangers and scientists caught our wombat, moved him, and followed him. Their pages tell the whole story up to 2021, and what these wombats look like and how they live.",
+    "credit": "© State of Queensland. Project news, About northern hairy-nosed wombats, Monitoring and management, Wombat populations, and the Wombat fun book.",
+    "terms": "The web pages may be used under the licence CC BY 4.0. We tell their facts in our own words.",
+    "url": "https://www.qld.gov.au/"
+  },
+  {
+    "id": "conservancy",
+    "name": "Australian Wildlife Conservancy",
+    "use": "This group looks after the refuge now.",
+    "credit": "Australian Wildlife Conservancy. One page has no date, the other is from 2026.",
+    "url": "https://www.australianwildlife.org/"
+  },
+  {
+    "id": "foundation",
+    "name": "The Wombat Foundation",
+    "use": "It collects money to help these wombats. It tells what their senses are like, and how the refuge was made ready.",
+    "credit": "The Wombat Foundation. This page has no date.",
+    "url": "https://www.wombatfoundation.com.au/"
+  },
+  {
+    "id": "abc",
+    "name": "ABC News",
+    "use": "Its reporters wrote about the young one of 2017, and about the three homes in 2026.",
+    "credit": "Australian Broadcasting Corporation, 19 July 2017 and 18 June 2026.",
+    "url": "https://www.abc.net.au/news/"
+  },
+  {
+    "id": "econews",
+    "name": "EcoNews",
+    "use": "It wrote about the young one of 2026, and the question of who its father is.",
+    "credit": "EcoNews, 23 October 2026.",
+    "url": "https://econews.com.au/"
+  },
+  {
+    "id": "study",
+    "name": "The camera study",
+    "use": "Scientists looked at thousands of videos from the refuge. On 26 December 2026 the page of the study did not open for us. We read only the short text at its start, in OpenAlex, a library of studies.",
+    "credit": "Australian Mammalogy, 2021, AM20010.",
+    "url": "https://doi.org/10.1071/AM20010"
+  },
+  {
+    "id": "medlineplus",
+    "name": "MedlinePlus Genetics",
+    "use": "What we get from each of our parents.",
+    "credit": "National Library of Medicine, United States.",
+    "url": "https://medlineplus.gov/genetics/"
+  },
+  {
+    "id": "womsat",
+    "name": "WomSAT",
+    "use": "Here people put wombats and burrows on a map. We send you there at the end of the story.",
+    "credit": "WomSAT, Australia.",
+    "url": "https://www.womsat.org.au/womsat/"
+  },
+  {
+    "id": "platypus",
+    "name": "Platypuses of Tidbinbilla",
+    "use": "Our second site, about a platypus who went home.",
+    "credit": "It has its own page of sources.",
+    "url": "https://ficcc.github.io/platypus-australia/"
+  },
+  {
+    "id": "whale",
+    "name": "Humpback whales around Australia",
+    "use": "Our first site. The whale who swam 6,200 km is from there.",
+    "credit": "It has its own page of sources.",
+    "url": "https://ficcc.github.io/humpbacks-australia/"
+  }
+]
