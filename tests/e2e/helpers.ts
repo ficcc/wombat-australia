@@ -1,16 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Locator, type Page } from '@playwright/test';
-import type { Place } from '../../shared/heard.ts';
-import { layMap, mapFont, type Around, type Spot } from '../../site/src/draw/map.ts';
+import { expect, type Page } from '@playwright/test';
 
 /** A time limit. Some of GitHub's machines are three times as slow as others. */
 export const within = (ms: number) => ({ timeout: process.env.GITHUB_ACTIONS ? 3 * ms : ms });
 
-/** Opens the front page and waits for the 3D platypus. */
-export async function openPlatypus(page: Page): Promise<void> {
+/** Opens the front page and waits for the 3D wombat. */
+export async function openWombat(page: Page): Promise<void> {
   await page.goto('/index.html');
-  await expect(page.locator('#meet')).toHaveAttribute('data-platypus', 'ready', within(25_000));
-  await expect(page.locator('#pond')).toHaveAttribute('data-frames', /[1-9]/);
+  await expect(page.locator('#meet')).toHaveAttribute('data-wombat', 'ready', within(25_000));
+  await expect(page.locator('#plain')).toHaveAttribute('data-frames', /[1-9]/);
 }
 
 /** Makes the page believe that the device cannot draw in 3D. */
@@ -126,7 +124,7 @@ export async function faint(page: Page, blank: Page, selector: string): Promise<
       const { data } = g.getImageData(w.left * k, w.top * k, Math.max(1, (w.right - w.left) * k), Math.max(1, (w.bottom - w.top) * k));
       const all: number[] = [];
       for (let i = 0; i < data.length; i += 16) { const back = light(data.subarray(i, i + 3)); all.push((Math.max(own, back) + 0.05) / (Math.min(own, back) + 0.05)); }
-      // A few stray bubbles do not hide a word.
+      // A few stray dots do not hide a word.
       const low = all.sort((a, b) => a - b)[Math.floor(all.length * 0.02)]!;
       return low < w.need ? [`${w.name}: ${low.toFixed(2)}`] : [];
     });
@@ -155,43 +153,12 @@ export async function toPart(page: Page, id: string, p: number): Promise<void> {
   }, [id, p] as const);
 }
 
-/** Where the places and their names are in a picture of them, worked out from the size of the picture, of the words on it, and of its letters. */
-export async function mapIn(picture: Locator, places: Place[], alone?: Around): Promise<ReturnType<typeof layMap> & { w: number; h: number }> {
-  const { w, h, ...below } = await picture.evaluate((c) => ({
-    w: c.clientWidth, h: c.clientHeight, under: Math.max(0, c.clientHeight - innerHeight),
-    words: Math.ceil(Math.max(...[...document.querySelectorAll('[data-part="wander"] .card, [data-part="silence"] .card')].map((card) => card.getBoundingClientRect().height))),
-  }));
-  const wide = await picture.evaluate((_, [names, font]) => {
-    const g = document.createElement('canvas').getContext('2d')!;
-    g.font = font as string;
-    return Object.fromEntries((names as string[]).flatMap((n) => { const words = n.split(' '); return [n, ...words, ...words.map((_, i) => words.slice(0, i + 1).join(' ')), ...words.map((_, i) => words.slice(i).join(' '))]; }).map((t) => [t, g.measureText(t).width]));
-  }, [places.map((p) => p.name), mapFont(w)] as const);
-  return { w, h, ...layMap(places, w, h, alone ? { alone: true, ...alone } : below, (t) => wide[t]!) };
-}
 /** Makes the page believe that a phone’s address bar is showing: 80 pixels of the largest screen are below the edge. */
 export const withAddressBar = (page: Page) => page.addInitScript(() => {
   addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), {
     textContent: '.tall .leg .hold, .deep .game .hold { --under: 80px !important; height: calc(100vh + 80px) !important; } :is(.tall .leg, .deep .game).followed .reach { bottom: calc(-100vh - 80px) !important; }',
   })));
 });
-
-/** Where the places are in a picture of them. */
-export const spotsIn = async (picture: Locator, places: Place[], alone?: Around): Promise<Spot[]> => (await mapIn(picture, places, alone)).spots;
-/** How brightly each place shines in a picture: about -40 when nobody heard him there, and up to 165. */
-export async function shining(picture: Locator, places: Place[], alone?: Around): Promise<number[]> {
-  // In the ring without names something stands in the middle of each circle.
-  const beside = places.some((p) => p.name) ? 0 : 0.72;
-  const spots = (await spotsIn(picture, places, alone)).map(({ x, y, r }) => [x + r * beside, y]);
-  return picture.evaluate((c, spots) => {
-    const canvas = c as HTMLCanvasElement;
-    return spots.map(([x, y]) => {
-      const [red, , blue] = canvas.getContext('2d')!.getImageData((x! * canvas.width) / c.clientWidth, (y! * canvas.height) / c.clientHeight, 1, 1).data;
-      return red! - blue!;
-    });
-  }, spots);
-}
-/** Brighter than this is lit. */
-export const LIT = -15;
 
 /** Goes to a game, with its words and its picture on the screen. */
 export async function toGame(page: Page, id: string): Promise<void> {

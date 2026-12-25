@@ -380,28 +380,6 @@
         "checked": "2026-12-26"
       },
       {
-        "id": "more-march",
-        "text": "In March 2026 a camera at the refuge had photographed a female with a very small young one in her pouch.",
-        "authors": "Australian Wildlife Conservancy",
-        "year": 2026,
-        "title": "Critically endangered female wombat found with pouch young in QLD",
-        "url": "https://www.australianwildlife.org/news-and-resources/press-release/diary-of-a-wombat",
-        "where": "The part about the first photograph",
-        "label": "Conservation group",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "more-droppings",
-        "text": "To find out who the father is, scientists will look for the young wombat’s droppings and test the DNA in them.",
-        "authors": "EcoNews",
-        "year": 2026,
-        "title": "Who’s your daddy? Juvenile wombat’s DNA could solve genetic mystery",
-        "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
-        "where": "What the scientists plan to do next",
-        "label": "News report",
-        "checked": "2026-12-26"
-      },
-      {
         "id": "more-400",
         "text": "Just over 400 northern hairy-nosed wombats are alive.",
         "authors": "EcoNews",
@@ -431,6 +409,28 @@
         "title": "Northern hairy-nosed wombats are ‘picky’ with their homes, but they may survive in other habitats",
         "url": "https://www.abc.net.au/news/2026-06-18/northern-hairy-nosed-wombat-radar-burrow-study-results/106811830",
         "where": "The part about breeding",
+        "label": "News report",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "more-march",
+        "text": "In March 2026 a camera at the refuge had photographed a female with a very small young one in her pouch.",
+        "authors": "Australian Wildlife Conservancy",
+        "year": 2026,
+        "title": "Critically endangered female wombat found with pouch young in QLD",
+        "url": "https://www.australianwildlife.org/news-and-resources/press-release/diary-of-a-wombat",
+        "where": "The part about the first photograph",
+        "label": "Conservation group",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "more-droppings",
+        "text": "To find out who the father is, scientists will look for the young wombat’s droppings and test the DNA in them.",
+        "authors": "EcoNews",
+        "year": 2026,
+        "title": "Who’s your daddy? Juvenile wombat’s DNA could solve genetic mystery",
+        "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
+        "where": "What the scientists plan to do next",
         "label": "News report",
         "checked": "2026-12-26"
       }

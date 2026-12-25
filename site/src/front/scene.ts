@@ -141,8 +141,8 @@ export function mountScene(canvas: HTMLCanvasElement, context: WebGL2RenderingCo
     }
     const edge = EDGE_PX / width;
     /** Far enough away for the whole animal to fit beside the words, or across an upright screen. */
-    const far = Math.max(17.5, ((stacked ? 10 : 10.4 / (free - edge)) * height) / (SEEN * width));
-    return { turn: 0.5 + spun.turn + Math.sin(idle * 0.35) * 0.14, tilt: clamp(0.16 + spun.tilt, -0.1, 1.3), far, x: 0.1, y: -0.2, z: 0, right: stacked ? 0 : (edge - words.right) / 2, down: stacked ? 0.5 - (words.bottom + FLOOR) / 2 : 0 };
+    const far = Math.max(17.5, ((stacked ? 11.6 : 11.2 / (free - edge)) * height) / (SEEN * width));
+    return { turn: 0.5 + spun.turn + Math.sin(idle * 0.35) * 0.14, tilt: clamp(0.16 + spun.tilt, -0.1, 1.3), far, x: 0.4, y: -0.2, z: 0, right: stacked ? 0 : (edge - words.right) / 2, down: stacked ? 0.5 - (words.bottom + (height < 600 ? FLOOR - 0.06 : FLOOR)) / 2 : 0 };
   }
 
   /** Each scrape of a front foot throws sand out behind it. */

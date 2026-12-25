@@ -1,14 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { emptySpot } from '../../site/src/draw/map.ts';
-import { countDrawing, drawn, faint, LIT, mapIn, openStory, shining, shutOut, spotsIn, toPart, withAddressBar } from './helpers.ts';
-import { duskBox } from '../../site/src/draw/dusk.ts';
-import { pondBox } from '../../site/src/draw/pond.ts';
+import { ninePlaces } from '../../site/src/draw/above.ts';
+import { freeOf, middleOf } from '../../site/src/draw/frame.ts';
+import { countDrawing, drawn, faint, openStory, shutOut, toPart, withAddressBar } from './helpers.ts';
 
 /* The parts, chapters and sentences come from the page itself, so every new chapter is tested as soon as it is written. */
 const html = readFileSync('site/story.html', 'utf8');
 const PARTS = [...html.matchAll(/data-part="([a-z]+)"/g)].map((m) => m[1]!);
-const GAMES = ['hunt', 'fill', 'ping', 'guess', 'spot'].filter((id) => PARTS.includes(id));
+const GAMES = ['dig', 'trap', 'visit', 'watch', 'father'];
 const LEGS = PARTS.filter((id) => !GAMES.includes(id));
 const CHAPTERS = [...html.matchAll(/<section class="chapter" id="([a-z]+)"/g)].map((m) => m[1]!);
 const NAMES = [...html.matchAll(/aria-label="Chapter \d: ([^"]+)"/g)].map((m) => m[1]!);
@@ -20,8 +19,6 @@ const seen = (page: Page) => page.evaluate(() => [...document.querySelectorAll<H
   return getComputedStyle(b).opacity === '1' && getComputedStyle(b.closest('.card')!).opacity === '1' && box.bottom > 0 && box.top < innerHeight;
 }).map((b) => b.querySelector('h3')!.textContent));
 const beatsOf = (page: Page, id: string) => page.locator(`[data-part="${id}"] .beat`).evaluateAll((all) => all.map((b) => ({ at: Number((b as HTMLElement).dataset.at), title: b.querySelector('h3')!.textContent })));
-/** One spot of a chapter's picture, as red, green and blue. */
-const pixel = (page: Page, id: string, x: number, y: number) => page.locator(`[data-part="${id}"] .scene`).evaluate((c: HTMLCanvasElement, [x, y]) => [...c.getContext('2d')!.getImageData(x! * c.width, y! * c.height, 1, 1).data], [x, y]);
 
 test('the story starts with the first sentences, and no others fade away on top of them', async ({ page }) => {
   await page.addInitScript(() => {
@@ -52,104 +49,53 @@ test('scrolling tells each chapter’s sentences in order, one at a time', async
   }
 });
 
-test('the pond shrinks as the page scrolls, and where the water was there is dry mud', async ({ page, isMobile }) => {
+/** A small copy of a chapter's picture. */
+const small = (page: Page, id: string) => page.locator(`[data-part="${id}"] .scene`).evaluate((c: HTMLCanvasElement) => {
+  const g = Object.assign(document.createElement('canvas'), { width: 96, height: 64 }).getContext('2d')!;
+  g.drawImage(c, 0, 0, 96, 64);
+  return [...g.getImageData(0, 0, 96, 64).data];
+});
+/** Which share of the picture is not the same in both. */
+const unlike = (a: number[], b: number[]) => { let many = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i]! - b[i]!) + Math.abs(a[i + 1]! - b[i + 1]!) + Math.abs(a[i + 2]! - b[i + 2]!) > 40) many++; return many / (a.length / 4); };
+
+for (const id of LEGS) test(`the picture of ${id} goes along with its words`, async ({ page }) => {
   await openStory(page);
-  // Near the edge of the full pond, away from the words.
-  const spot: [number, number] = isMobile ? [0.82, 0.34] : [0.88, 0.5];
-  await toPart(page, 'dry', 0);
-  await expect.poll(async () => { const [r, g] = await pixel(page, 'dry', ...spot); return g! > r! + 20; }).toBe(true);
-  await toPart(page, 'dry', 0.75);
-  await expect.poll(async () => { const [r, g] = await pixel(page, 'dry', ...spot); return r! > g! + 8; }).toBe(true);
+  const seen: number[][] = [];
+  for (const p of [0.02, 0.5, 0.98]) { await toPart(page, id, p); await page.waitForTimeout(120); seen.push(await small(page, id)); }
+  // Where nobody comes, only the moon goes by.
+  const least = id === 'where' ? 0.0005 : 0.002;
+  expect(unlike(seen[0]!, seen[1]!), 'the first half').toBeGreaterThan(least);
+  expect(unlike(seen[1]!, seen[2]!), 'the second half').toBeGreaterThan(least);
 });
 
-const ELEVEN = Array.from({ length: 11 }, () => ({ name: '' }));
-test('chapter 5 says only what everybody may know: eleven places, all of which heard him, and one female who stays', async ({ page }) => {
-  // The game needs the study’s data. A link to it opens its chapter.
-  await openStory(page, '#guess');
-  expect(await seen(page)).toEqual(['This is where he lives.']);
-  await expect(page.locator('#now-at')).toHaveText('Chapter 5: The wanderer');
-  await expect(page.locator('[data-part="wander"] .beat')).toHaveCount(3);
-  await expect(page.locator('[data-part="wander"] .note')).toHaveText('Eleven circles for eleven places. This is not a map.');
-  await expect(page.locator('#week, .weeks, [data-part="guess"]')).toHaveCount(0);
-  const lights = () => shining(page.locator('[data-part="wander"] .scene'), ELEVEN);
-  await expect.poll(async () => (await lights()).filter((v) => v > LIT)).toEqual([]);
-  // All at once, because which place heard him when is not ours to tell.
-  await toPart(page, 'wander', 0.55);
-  await expect.poll(async () => (await lights()).filter((v) => v > 120).length).toBe(11);
-  const all = await lights();
-  expect(Math.max(...all) - Math.min(...all)).toBeLessThan(12);
-  await toPart(page, 'wander', 0.95);
-  await expect.poll(async () => (await lights()).filter((v) => v > 60).length).toBe(0);
-  await page.goto('/index.html');
-  await expect(page.locator('#chapter-cards').getByRole('link', { name: 'Guess the pond' })).toHaveCount(0);
-});
-
-test('in chapter 6 the lights go out, he is gone, and an empty circle stays', async ({ page }) => {
+test('chapter 4 lights up one burrow after another, nine in all, and says that it is not a map', async ({ page }) => {
   await openStory(page);
-  await toPart(page, 'silence', 0.05);
-  await expect.poll(async () => (await shining(page.locator('[data-part="silence"] .scene'), ELEVEN)).filter((v) => v > 120).length).toBe(11);
-  await toPart(page, 'silence', 0.95);
-  await expect.poll(async () => (await shining(page.locator('[data-part="silence"] .scene'), ELEVEN)).filter((v) => v > -5).length).toBe(0);
-  const { frame, spots, names } = await mapIn(page.locator('[data-part="silence"] .scene'), ELEVEN);
-  const { x, y, r } = emptySpot(spots, frame, names);
-  // Round the middle, one step a degree, at this distance: how many of them are bright?
-  const bright = (far: number) => page.locator('[data-part="silence"] .scene').evaluate((c: HTMLCanvasElement, [x, y, far]) => {
-    const g = c.getContext('2d')!;
-    const k = c.width / c.clientWidth;
-    return Array.from({ length: 360 }, (_, i) => g.getImageData((x! + Math.cos((i * Math.PI) / 180) * far!) * k, (y! + Math.sin((i * Math.PI) / 180) * far!) * k, 1, 1).data[0]!).filter((red) => red > 120).length;
-  }, [x, y, far]);
-  // Dashes, with gaps between them.
-  expect(await bright(r)).toBeGreaterThan(120);
-  expect(await bright(r)).toBeLessThan(260);
-  for (const far of [0, r * 0.3, r * 0.7, r + 5]) expect(await bright(far), `${far} from the middle`).toBe(0);
+  const picture = page.locator('[data-part="nine"] .scene');
+  const lit = async () => {
+    const [w, h] = await picture.evaluate((c) => [c.clientWidth, c.clientHeight] as const);
+    return picture.evaluate((c: HTMLCanvasElement, places) => places.map(({ x, y }) => { const k = c.width / c.clientWidth; const [r, , b] = c.getContext('2d')!.getImageData(x * k, y * k, 1, 1).data; return r! - b! > 70; }), ninePlaces(w, h));
+  };
+  await toPart(page, 'nine', 0.75);
+  await expect.poll(async () => { const now = await lit(); return now[0] && !now[8]; }).toBe(true);
+  await toPart(page, 'nine', 0.99);
+  // He stands on the last one himself.
+  await expect.poll(async () => (await lit()).slice(0, 8).filter(Boolean).length).toBe(8);
+  await expect(page.locator('[data-part="nine"] .note')).toHaveText('We made up the places. This is not a map.');
+  await expect(page.locator('[data-part="nine"] .note')).toHaveCSS('opacity', '1');
 });
 
-test('in chapter 7 a platypus swims to the middle of the pond, dives, and leaves a ring where the next scene opens', async ({ page }) => {
-  await openStory(page);
-  const scene = page.locator('[data-part="find"] .scene');
-  const { x, y, long } = await scene.evaluate((c) => [c.clientWidth, c.clientHeight] as const).then(([w, h]) => duskBox(w, h));
-  /** How dark the darkest dot of the water is between two heights above the middle, as a share of the platypus. */
-  const darkest = (from: number, to: number) => scene.evaluate((c: HTMLCanvasElement, [x, top, bottom, wide]) => {
-    const k = c.width / c.clientWidth;
-    const { data } = c.getContext('2d')!.getImageData((x! - wide! / 2) * k, top! * k, wide! * k, Math.max(1, (bottom! - top!) * k));
-    let low = 255;
-    for (let i = 0; i < data.length; i += 4) low = Math.min(low, data[i]!);
-    return low;
-  }, [x, y - long * to, y - long * from, long * 0.2]);
-  await toPart(page, 'find', 0.74);
-  await expect.poll(() => darkest(0.03, 0.1)).toBeLessThan(70);
-  await toPart(page, 'find', 1);
-  await expect.poll(() => darkest(0.03, 0.1)).toBeGreaterThan(80);
-  // Where it went under, the next scene opens.
-  await toPart(page, 'find', 1.4);
-  const ring = await page.locator('#ring').evaluate((r) => { const b = r.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; });
-  expect(Math.hypot(ring.x - x, ring.y - y)).toBeLessThan(2);
-});
-
-test('at the end the ring spreads until it fills the screen, and the menu takes the place of the bar', async ({ page }) => {
+test('at the end the menu takes the place of the bar, and every link is there', async ({ page }) => {
   await openStory(page);
   const last = page.locator('[data-part="end"]');
-  const scene = last.locator('.scene');
-  /** The lightest dot along the edge of the screen on the far side of the words, away from the top. */
-  const lightest = () => scene.evaluate((c: HTMLCanvasElement) => {
-    const k = c.width / c.clientWidth;
-    const { data } = c.getContext('2d')!.getImageData(c.width - 6 * k, c.height * 0.12, 4 * k, c.height * 0.4);
-    let high = 0;
-    for (let i = 0; i < data.length; i += 4) high = Math.max(high, data[i]!);
-    return high;
-  });
   await toPart(page, 'end', 0);
-  await expect.poll(lightest).toBeLessThan(70);
   await expect(page.locator('#bar')).toBeHidden();
-  const menu = page.locator('#menu');
-  for (const link of await menu.getByRole('link').all()) await expect(link).toBeInViewport({ ratio: 0.99 });
+  for (const link of await page.locator('#menu').getByRole('link').all()) await expect(link).toBeInViewport({ ratio: 0.99 });
   await toPart(page, 'end', 1);
-  await expect.poll(lightest).toBeGreaterThan(90);
-  for (const name of ['Tell the platy-project', 'Meet a whale', 'Back to the chapters']) await expect(last.getByRole('link', { name })).toBeInViewport({ ratio: 0.99 });
+  for (const name of ['Tell WomSAT', 'Meet a platypus', 'Meet a whale', 'Back to the chapters']) await expect(last.getByRole('link', { name })).toBeInViewport({ ratio: 0.99 });
   await last.getByRole('link', { name: 'Back to the chapters' }).click();
   await expect(page.locator('#chapters')).toBeInViewport();
   await page.goBack();
-  await toPart(page, 'spot', 0.5);
+  await toPart(page, 'father', 0.5);
   await expect(page.locator('#bar')).toBeVisible();
 });
 
@@ -159,7 +105,7 @@ for (const [width, height] of [[1280, 800], [375, 812], [320, 568], [812, 375]] 
     await page.setViewportSize({ width, height });
     await openStory(page);
     const [bar, menu] = [page.locator('#bar'), page.locator('#menu')];
-    for (const [id, p] of [['dry', 0], ['find', 0.5], ['spot', 0.3], ['spot', 1.3], ['spot', 1.9]] as const) {
+    for (const [id, p] of [['few', 0], ['more', 0.5], ['father', 0.3], ['father', 1.3], ['father', 1.9]] as const) {
       await toPart(page, id, p);
       await expect(bar, `${id} at ${p}`).toBeVisible();
       await expect(menu, `${id} at ${p}`).toHaveCSS('opacity', '0');
@@ -244,16 +190,18 @@ for (const [width, height, wider] of [[1280, 800], [1366, 640], [768, 1024], [37
   });
 }
 
-test('the note about the circles touches none of them', async ({ page, isMobile }) => {
+test('the note in chapter 4 touches none of the burrows', async ({ page, isMobile }) => {
   test.skip(isMobile, 'sizes are set here');
   await openStory(page);
   const touched: string[] = [];
-  for (const [width, height] of [[1280, 800], [768, 1024], [412, 760], [375, 812], [375, 667], [360, 640], [344, 700], [320, 568], [812, 325], [740, 280], [710, 280], [667, 335], [640, 330]] as const) {
+  for (const [width, height] of [[1280, 800], [768, 1024], [412, 760], [375, 812], [375, 667], [360, 640], [344, 700], [320, 568], [812, 375]] as const) {
     await page.setViewportSize({ width, height });
-    await toPart(page, 'wander', 0.05);
-    const picture = page.locator('[data-part="wander"] .scene');
-    const note = (await page.locator('[data-part="wander"] .note').boundingBox())!;
-    for (const { x, y, r } of await spotsIn(picture, ELEVEN)) {
+    await toPart(page, 'nine', 0.8);
+    const [w, h] = await page.locator('[data-part="nine"] .scene').evaluate((c) => [c.clientWidth, c.clientHeight] as const);
+    const note = (await page.locator('[data-part="nine"] .note').boundingBox())!;
+    const { left, right, top, bottom } = freeOf(w, h);
+    const r = Math.min(right - left, bottom - top) * 0.045;
+    for (const { x, y } of ninePlaces(w, h)) {
       const far = Math.hypot(Math.max(note.x - x, 0, x - note.x - note.width), Math.max(note.y - y, 0, y - note.y - note.height)) - r;
       if (far < 1) touched.push(`${width} by ${height}: ${far.toFixed(1)}`);
     }
@@ -264,12 +212,12 @@ test('the note about the circles touches none of them', async ({ page, isMobile 
 test('nothing is drawn while the tab is hidden, and it goes on when the tab is back', async ({ page }) => {
   await countDrawing(page);
   await openStory(page);
-  await toPart(page, 'dry', 0.3);
+  await toPart(page, 'few', 0.3);
   const hide = (hidden: boolean) => page.evaluate((hidden) => { Object.defineProperty(document, 'hidden', { value: hidden, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
   await hide(true);
   await page.waitForTimeout(100);
   const still = await drawn(page);
-  await toPart(page, 'dry', 0.5);
+  await toPart(page, 'few', 0.5);
   expect(await drawn(page)).toBe(still);
   await hide(false);
   await expect.poll(() => drawn(page)).toBeGreaterThan(still);
@@ -287,7 +235,7 @@ test('the bar names the chapter, marks it and those passed, and is never read ou
     await expect(page.locator('#numbers [aria-current]')).toHaveText(String(i + 1));
     await expect(page.locator('#numbers [data-done]')).toHaveCount(i);
   }
-  await toPart(page, 'dry', 0);
+  await toPart(page, 'few', 0);
   await expect(page.locator('#bar').getByRole('link', { name: 'All chapters' })).toBeInViewport({ ratio: 1 });
 });
 
@@ -326,7 +274,7 @@ for (const [name, width, height, how] of [['a small phone', 320, 568, ''], ['a p
   });
 }
 
-for (const [id, p] of [['dry', 0.4], ['dry', 0.9]] as const) {
+for (const [id, p] of [['few', 0.4], ['nine', 0.9]] as const) {
   test(`turning the phone in ${id} at ${p} keeps the same moment`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await openStory(page);
@@ -389,27 +337,27 @@ test('a small phone turned on its side shows the same chapter from its name on, 
     // It is there at once.
     expect(await page.locator('#tale').evaluate((t) => getComputedStyle(t).visibility)).toBe('visible');
   };
-  await toPart(page, 'zoo', 0.6);
+  await toPart(page, 'second', 0.65);
   const was = await seen(page);
   expect(was).toHaveLength(1);
   await turn(640, 280);
-  const at = await heading(page, 'zoo');
-  expect(at, JSON.stringify(at)).toMatchObject({ clear: true, seen: true, now: 'Chapter 2: A strange place' });
-  for (const beat of await page.locator('[data-part="zoo"] .beat').all()) await expect(beat).toHaveCSS('opacity', '1');
+  const at = await heading(page, 'second');
+  expect(at, JSON.stringify(at)).toMatchObject({ clear: true, seen: true, now: 'Chapter 2: A second home' });
+  for (const beat of await page.locator('[data-part="second"] .beat').all()) await expect(beat).toHaveCSS('opacity', '1');
   await turn(360, 640);
   await expect.poll(() => seen(page)).toEqual(was);
   // Whoever has read on is not taken back.
   await turn(640, 280);
-  await toPart(page, 'home', 0);
+  await toPart(page, 'nine', 0);
   await turn(360, 640);
-  await expect.poll(() => seen(page)).toEqual([(await beatsOf(page, 'home'))[0]!.title]);
+  await expect.poll(() => seen(page)).toEqual([(await beatsOf(page, 'nine'))[0]!.title]);
 });
 
 test('coming back from another window does not move the page', async ({ page }) => {
   await openStory(page);
-  await toPart(page, 'dry', 0.1);
-  await page.locator('[data-part="dry"] summary').focus();
-  await toPart(page, 'dry', 0.9);
+  await toPart(page, 'few', 0.1);
+  await page.locator('[data-part="few"] summary').focus();
+  await toPart(page, 'few', 0.9);
   const was = await page.evaluate(() => scrollY);
   await page.evaluate(() => {
     window.dispatchEvent(new Event('blur'));
@@ -450,7 +398,7 @@ test('by keyboard, every control that gets focus is on show, forwards and backwa
 
 test('focus on something in a scene that is only half open opens it, forwards and backwards', async ({ page }) => {
   await openStory(page);
-  for (const [from, p, to] of [['zoo', 1.7, 'hunt'], ['zoo', 1.3, 'zoo'], ['spot', 1.8, 'end'], ['spot', 1.2, 'spot']] as const) {
+  for (const [from, p, to] of [['second', 1.7, 'dig'], ['second', 1.3, 'second'], ['father', 1.8, 'end'], ['father', 1.2, 'father']] as const) {
     await toPart(page, from, p);
     await expect(page.locator('#ring'), `${from} at ${p}`).toBeVisible();
     await page.locator(`[data-part="${to}"] :is(summary, .doors a)`).first().focus();
@@ -479,7 +427,7 @@ for (const why of ['with less motion', 'on a very low screen'] as const) test(`$
   }
   await expect(page.locator('#ring')).toBeHidden();
   // Two chapters without a game between them.
-  await page.locator('[data-part="dry"] .scene').scrollIntoViewIfNeeded();
+  await page.locator('[data-part="few"] .scene').scrollIntoViewIfNeeded();
   await page.waitForTimeout(200);
   const still = await drawn(page);
   await page.waitForTimeout(300);
@@ -509,13 +457,13 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('with the address bar showing, the next scene still opens from the middle of the pond', async ({ page, isMobile }) => {
+test('with the address bar showing, the next scene still opens from the middle of the picture', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'computers have none');
   await withAddressBar(page);
   await openStory(page);
-  await toPart(page, 'dry', 1.5);
-  const [w, h] = await page.locator('[data-part="dry"] .scene').evaluate((c) => [c.clientWidth, c.clientHeight]);
-  const { x, y } = pondBox(w!, h!);
+  await toPart(page, 'few', 1.5);
+  const [w, h] = await page.locator('[data-part="few"] .scene').evaluate((c) => [c.clientWidth, c.clientHeight]);
+  const { x, y } = middleOf(w!, h!);
   const ring = await page.locator('#ring').evaluate((r) => { const b = r.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; });
   expect(Math.hypot(ring.x - x, ring.y - y)).toBeLessThan(2);
 });

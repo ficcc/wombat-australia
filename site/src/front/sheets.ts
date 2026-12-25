@@ -46,7 +46,7 @@ export function tint(g: BufferGeometry, colour: Rgb): BufferGeometry {
 
 export const ball = (at: Vec3, size: Vec3, colour: Rgb) => tint(new SphereGeometry(1, 24, 16).scale(...size).translate(...at), colour);
 
-/** A claw or a spur: thick where it grows, and curved. `down` is how far its middle bends away from a straight line. */
+/** A claw: thick where it grows, and curved. `down` is how far its middle bends away from a straight line. */
 export const horn = ([x0, y0, z0]: Vec3, [x1, y1, z1]: Vec3, thick: number, down: Vec3, colour: Rgb, root: Rgb = colour): BufferGeometry => {
   const [from, way] = [new Vector3(x0, y0, z0), new Vector3(x1 - x0, y1 - y0, z1 - z0)];
   const across = new Vector3(...down).cross(way).normalize();

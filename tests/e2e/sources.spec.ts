@@ -7,6 +7,7 @@ const read = <T>(name: string) => JSON.parse(readFileSync(`content/${name}.json`
 const sources = read<DataSource[]>('sources');
 const facts = ['parts', 'story'].flatMap((name) => Object.values(read<Record<string, Sourced>>(name))).flatMap((s) => s.facts);
 const DISAGREE = 'What the sources disagree on';
+const UNKNOWN = 'What we could not find out';
 const OURS = 'What we made up';
 const openAll = async (page: Page) => { for (const summary of await page.locator('.why summary').all()) await summary.click(); };
 
@@ -25,21 +26,28 @@ test('it says who told us each fact, with a link to the page and the place on it
 test('it says what the sources disagree on, and what this site says', async ({ page }) => {
   await page.goto('/sources.html');
   const part = page.locator('section', { has: page.getByRole('heading', { name: DISAGREE }) });
-  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['When did he go home?', 'Which two never made it home?']);
-  await expect(part).toContainText('We can’t tell who is right. The scientists who followed the platypuses wrote the study, so this site uses its month: May 2020.');
-  await expect(part).toContainText('So this site says only: two never made it home.');
+  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['How many are there today?', 'Was there never a young one before?']);
+  await expect(part).toContainText('So this site says: more than 400.');
+  await expect(part).toContainText('So this site says that the first years brought new young, and that then there was no sign of any for several years.');
 });
 
-test('it says what we made up, and gives him no name', async ({ page }) => {
+test('it says what we could not find out, and gives him no name', async ({ page }) => {
+  await page.goto('/sources.html');
+  const part = page.locator('section', { has: page.getByRole('heading', { name: UNKNOWN }) });
+  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['Is he a father?', 'Where is he now?', 'Does he have a name?']);
+  await expect(part).toContainText('We don’t give him a made-up name.');
+});
+
+test('it says what we made up', async ({ page }) => {
   await page.goto('/sources.html');
   const part = page.locator('section', { has: page.getByRole('heading', { name: OURS }) });
-  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['The platypus', 'The ponds', 'The games', 'Not his name']);
-  await expect(part).toContainText('Scientists call him M5. We don’t give him a made-up name.');
+  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['The wombat', 'The places', 'The games']);
+  await expect(part).toContainText('Nothing on this site is a map.');
 });
 
 test('the first lines lead to every part of the page', async ({ page }) => {
   await page.goto('/sources.html');
-  for (const [words, heading] of [['what they disagree on', DISAGREE], ['what we made up', OURS]] as const) {
+  for (const [words, heading] of [['what they disagree on', DISAGREE], ['what we could not find out', UNKNOWN], ['what we made up', OURS]] as const) {
     await page.goto('/sources.html');
     await page.getByRole('link', { name: words }).click();
     await expect(page.getByRole('heading', { name: heading })).toBeInViewport({ ratio: 1 });
@@ -70,7 +78,7 @@ test.describe('without JavaScript', () => {
   test('all of it is there', async ({ page }) => {
     await page.goto('/sources.html');
     await expect(page.locator('[id^="source-"]')).toHaveCount(sources.length);
-    for (const name of [DISAGREE, OURS]) await expect(page.getByRole('heading', { name })).toBeVisible();
+    for (const name of [DISAGREE, UNKNOWN, OURS]) await expect(page.getByRole('heading', { name })).toBeVisible();
     await page.locator('.why summary').first().click();
     await expect(page.locator('.told li').first()).toBeVisible();
   });

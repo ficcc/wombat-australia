@@ -4,8 +4,8 @@
 .game .hold { background: #140b12; gap: 14px 44px; padding-block: calc(var(--menu) + 18px) 44px; }
 .game h3 { font-size: clamp(30px, 3.8vw, 56px); }
 .game .say p { margin-top: 12px; max-width: 34ch; }
-.pad, .stage { display: block; width: 100%; height: min(66 * var(--sv), 560px); }
-.pad, .stage { scroll-margin-top: calc(var(--menu) + 12px); }
+.pad, .stage { display: block; width: 100%; height: min(61 * var(--sv), 560px); }
+.pad, .stage { scroll-margin-top: calc(var(--menu) + 8px); }
 .pad { border-radius: 16px; border: 1.5px solid var(--rule); background: #140b12; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* While it is played, a finger on the picture plays and does not scroll. */
 .pad.on { touch-action: none; }
@@ -20,6 +20,7 @@
 .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; justify-self: stretch; }
 .answers button { padding-inline: 8px; }
 .two { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 400px) { .two button { flex: 1 1 auto; padding-inline: 10px; } }
 /* As tall with its button as without it, so that nothing moves when the button goes. */
 .do { display: grid; align-content: start; gap: 12px; justify-items: start; min-height: calc(2.9em + 60px); }
 .do button { touch-action: manipulation; }
@@ -61,7 +62,8 @@
   .game .say p { margin-top: 6px; max-width: 44ch; }
   .now { max-width: none; }
 }
-/* Four answers stand in two rows. */
+/* Four answers stand in two rows. On a small phone the picture is lower, so that both are on the screen. */
+:is([data-part="watch"], [data-part="father"]) .pad { height: min(52 * var(--sv), 560px); }
 :is([data-part="watch"], [data-part="father"]) .do { min-height: calc(2.9em + 116px); }
 :is([data-part="watch"], [data-part="father"]) .now { min-height: 2.9em; }
 /* A phone on its side. */

@@ -196,7 +196,10 @@ export function makePlace(scene: Scene, plain: Plain, weak: boolean): Place {
   ])!;
   tree.computeVertexNormals();
   const plant = dice(12);
-  many(weak ? 26 : 46, tint(tree, [1, 1, 1]), onPlain(matter(weak, { vertexColors: true, roughness: 1, side: DoubleSide }), plain), (one, colour, i) => {
+  many(weak ? 26 : 46, tint(tree, [1, 1, 1]), onPlain(matter(weak, { vertexColors: true, roughness: 1, side: DoubleSide }), plain, {
+    // On an upright screen the camera stands farther back than the first trees. None may come between it and the wombat.
+    move: 'if (dot(instanceMatrix[3].xz, cameraPosition.xz) > 0.) transformed *= 0.;',
+  }), (one, colour, i) => {
     const [way, far] = [(i / 46) * Math.PI * 2 * 3.01, plant(30, 52)];
     const size = plant(0.75, 1.35);
     const [x, z] = [Math.sin(way) * far, Math.cos(way) * far];

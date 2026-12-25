@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { openPlatypus, problemsOn, toPart } from './helpers.ts';
-import { winFill, winHunt, winPing, winSpot, type Way } from './play.ts';
+import { openWombat, problemsOn, toPart } from './helpers.ts';
+import { IDS, WINS, type Id } from './play.ts';
 
 /* A visit from the first page to the last, the way a child would make it. */
 const PARTS = [...readFileSync('site/story.html', 'utf8').matchAll(/data-part="([a-z]+)"/g)].map((m) => m[1]!);
-const WINS: Record<string, (page: Page, way: Way) => Promise<void>> = { hunt: winHunt, fill: winFill, ping: winPing, spot: winSpot };
+const isGame = (id: string): id is Id => (IDS as string[]).includes(id);
 const ready = (page: Page) => expect(page.locator('#tale')).toHaveAttribute('data-ready', 'true');
 /** The names of the parts, or their glowing dots: whichever this screen shows. */
 const names = (page: Page) => page.locator('#chips button, #dots button').filter({ visible: true });
@@ -27,8 +27,8 @@ async function quietly(page: Page, context: BrowserContext, home: string, visit:
 test('the front page asks no other site for anything and stores nothing, whatever a visitor opens', async ({ page, context, baseURL }) => {
   test.slow();
   await quietly(page, context, baseURL!, async () => {
-    // Every part of the platypus, with what it can do and how we know.
-    await openPlatypus(page);
+    // Every part of the wombat, with what it can do and how we know.
+    await openWombat(page);
     await names(page).first().click();
     for (let i = 0; i < 6; i++) {
       const card = page.locator('#parts li.on');
@@ -37,8 +37,8 @@ test('the front page asks no other site for anything and stores nothing, whateve
       if (await page.locator('#act').isVisible()) await page.locator('#act').click();
       await page.getByRole('button', { name: 'Next part' }).click();
     }
-    await page.getByRole('button', { name: 'Whole platypus' }).click();
-    await page.getByRole('link', { name: 'Follow him home' }).click();
+    await page.getByRole('button', { name: 'Whole wombat' }).click();
+    await page.getByRole('link', { name: 'Follow him there' }).click();
     await expect(page).toHaveURL(`${baseURL}/story.html`);
     await ready(page);
   });
@@ -50,7 +50,7 @@ test('nor does the whole story, with every game won', async ({ page, context, is
     await page.goto('/story.html');
     await ready(page);
     for (const id of PARTS) {
-      if (WINS[id]) { await WINS[id](page, isMobile ? 'finger' : 'mouse'); continue; }
+      if (isGame(id)) { await WINS[id](page, isMobile ? 'finger' : 'mouse'); continue; }
       for (const p of [0.2, 0.9]) await toPart(page, id, p);
       const summary = page.locator(`[data-part="${id}"] .why summary`);
       if (await summary.count() > 0) await summary.click();
@@ -76,7 +76,7 @@ test('the whole visit works from the keyboard', async ({ page, isMobile, baseURL
   const problems = problemsOn(page);
   const enter = async (name: string, where = page.locator('main')) => { await where.getByRole('link', { name, exact: true }).focus(); await page.keyboard.press('Enter'); };
 
-  await openPlatypus(page);
+  await openWombat(page);
   const heading = page.locator('#parts li.on h2');
   await names(page).first().focus();
   for (let i = 0; i < 6; i++) {
@@ -89,13 +89,13 @@ test('the whole visit works from the keyboard', async ({ page, isMobile, baseURL
   await expect(heading).toHaveCount(0);
 
   // Each game has a button on its chapter's card, and can be won without a mouse.
-  for (const [name, id] of [['Hunt in the dark', 'hunt'], ['Fill the pond', 'fill'], ['Hear his first ping', 'ping'], ['Spot the platypus', 'spot']] as const) {
+  for (const [name, id] of [['Dig a burrow', 'dig'], ['Find the shut trap', 'trap'], ['Beat the sunrise', 'visit'], ['Watch the videos', 'watch'], ['Find the father', 'father']] as const) {
     if (!page.url().includes('index.html')) await page.goto('/index.html');
     await enter(name, page.locator('#chapter-cards'));
     await expect(page).toHaveURL(`${baseURL}/story.html#${id}`);
     await ready(page);
     await expect(page.locator(`#${id}-title`)).toBeInViewport();
-    await WINS[id]!(page, 'keys');
+    await WINS[id](page, 'keys');
   }
 
   // The numbers in the bar go to the chapters.
@@ -119,4 +119,18 @@ test('the whole visit works from the keyboard', async ({ page, isMobile, baseURL
   await page.keyboard.press('Enter');
   await expect(page.locator('#chapters h2')).toBeInViewport();
   expect(problems).toEqual([]);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const width of [320, 375, 1280]) {
+    test(`at ${width} no page is wider than the screen`, async ({ page, context }) => {
+      await page.setViewportSize({ width, height: 740 });
+      const asks = await context.newCDPSession(page);
+      for (const file of ['index', 'story', 'sources']) {
+        await page.goto(`/${file}.html`);
+        expect((await asks.send('Page.getLayoutMetrics')).cssContentSize.width, file).toBe(width);
+      }
+    });
+  }
 });

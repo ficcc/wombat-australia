@@ -1,5 +1,5 @@
 import { byId, el, intoSight } from '../dom.ts';
-import { clamp, mix, paperOf, rise, roundBox } from '../draw/canvas.ts';
+import { clamp, mix, paperOf, roundBox } from '../draw/canvas.ts';
 import { between, drawHole, drawPrints, paintSand, type Point } from '../draw/above.ts';
 import { keep } from '../draw/keep.ts';
 import { drawAbove } from '../draw/wombat.ts';
@@ -52,7 +52,7 @@ export function mountVisit({ calm, step }: Table): Game {
   const at = (i: number): Point => (i < 0 ? places.start : places.burrows[plan[i]!]!);
 
   const buttons = Array.from({ length: NINE }, (_, i) => {
-    const b = el('button', { type: 'button' });
+    const b = el('button', { type: 'button', 'aria-label': `Burrow ${i + 1}` });
     b.addEventListener('click', () => {
       if (over || plan.includes(i)) return;
       plan.push(i);
@@ -155,7 +155,7 @@ export function mountVisit({ calm, step }: Table): Game {
       g.fillStyle = '#ffd27a'; g.beginPath(); g.arc(x + bar + 17, y, 7, 0, 7); g.fill();
       g.strokeStyle = '#ffd27a'; g.lineWidth = 2; g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; g.moveTo(x + bar + 17 + Math.cos(a) * 9, y + Math.sin(a) * 9); g.lineTo(x + bar + 17 + Math.cos(a) * 12, y + Math.sin(a) * 12); } g.stroke();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(x + bar * clamp(walked / night), y, 8, 0, 7); g.fill(); g.strokeStyle = '#2b1206'; g.lineWidth = 2; g.stroke();
-      return walks || Math.abs(late - day) > 0.004 || (!calm && time < 1) || rise(0, 1, 0) > 0;
+      return walks || Math.abs(late - day) > 0.004 || (!calm && time < 1);
     },
   };
 }

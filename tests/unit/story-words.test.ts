@@ -6,7 +6,7 @@ import { CHAPTERS, isGame, PART_IDS, type PartId } from '../../site/src/tale.ts'
 const known = JSON.parse(readFileSync('content/numbers.json', 'utf8')) as typeof import('../../content/numbers.json');
 const page = (name: string) => readFileSync(`site/${name}.html`, 'utf8');
 const [story, front, sources] = [page('story'), page('index'), page('sources')];
-const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const plain = (html: string) => html.replace(/<style>.*?<\/style>/gs, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const parts = [...story.matchAll(/data-part="([a-z]+)" style="--tall: (\d+)"/g)].map((m) => ({ id: m[1] as PartId, tall: Number(m[2]), from: m.index }));
 const partOf = (id: PartId) => { const i = parts.findIndex((p) => p.id === id); return story.slice(parts[i]!.from, parts[i + 1]?.from).split('<div class="foot"')[0]!; };
 const beatsOf = (id: PartId) => [...partOf(id).matchAll(/class="beat[^"]*" data-at="([\d.]+)"[^>]*><h3>(.*?)<\/h3>(?:<p>(.*?)<\/p>)?/g)].map((m) => ({ at: Number(m[1]), title: plain(m[2]!), text: plain(m[3] ?? '') }));
@@ -87,7 +87,7 @@ test('no place where these wombats live can be found with this site', () => {
 });
 
 test('the end says what to do, and where to go next', () => {
-  expect(says('end')).toBe('You can’t visit them. All three homes are closed to visitors. But other wombats may live near you. If you see one, don’t go close, and tell WomSAT with a grown-up.');
+  expect(says('end')).toBe('You can’t visit them. All three homes are closed. But other wombats may live near you. If you see one, stay back, and tell WomSAT with a grown-up.');
   const doors = [...story.slice(parts.at(-1)!.from).split('<nav')[0]!.matchAll(/<a[^>]* href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[2], m[1]]);
   expect(doors).toEqual([
     ['Tell WomSAT', 'https://www.womsat.org.au/womsat/'],

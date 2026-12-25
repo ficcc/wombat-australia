@@ -1,18 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openStory, slowPhone, toGame, toPart } from './helpers.ts';
-import { canPick, dropThree, HUMPS, huntUntil, level, makeItRain, pickOne, pingSays, spotSays, startHunt } from './play.ts';
+import { bestWay, burrows, digUntil, listenTwice, press, shutTrap, startDig, walkTo } from './play.ts';
 
 /* Timed one at a time, after every other test, so nothing else is using the computer. */
-test('the front page can be read and used within three seconds, and the platypus is in 3D within eight', async ({ page }) => {
+test('the front page can be read and used within three seconds, and the wombat is in 3D within eight', async ({ page }) => {
   const { asked, seconds } = await slowPhone(page);
   await page.goto('/index.html', { waitUntil: 'commit' });
   await expect(page.locator('#chips button').first()).toBeVisible({ timeout: 10_000 });
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect.poll(() => page.locator('#pond-still img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { intervals: [50] }).toBe(true);
+  await expect.poll(() => page.locator('#plain-still img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { intervals: [50] }).toBe(true);
   const usable = seconds();
-  await expect(page.locator('#meet')).toHaveAttribute('data-platypus', 'ready', { timeout: 15_000 });
+  await expect(page.locator('#meet')).toHaveAttribute('data-wombat', 'ready', { timeout: 15_000 });
   const whole = seconds();
-  console.log(`front page usable in ${usable.toFixed(2)} s, platypus in 3D in ${whole.toFixed(2)} s`);
+  console.log(`front page usable in ${usable.toFixed(2)} s, wombat in 3D in ${whole.toFixed(2)} s`);
   expect(usable).toBeLessThan(3);
   expect(whole).toBeLessThan(8);
   expect(asked.filter((path) => /story|sources/.test(path)), 'nothing of another page is fetched').toEqual([]);
@@ -73,54 +73,36 @@ const scrolling = (rows: [name: string, from: Moment, to: Moment][]): void => {
   }
 };
 scrolling([
-  ['the drying pond', ['dry', 0], ['dry', 1]], ['the ring that opens the zoo', ['dry', 1], ['zoo', 0.2]], ['the pool at the zoo', ['zoo', 0], ['zoo', 1]], ['the hunt', ['hunt', 0.2], ['hunt', 0.6]],
-  ['the rain', ['rain', 0.5], ['rain', 1]], ['the pond to fill', ['fill', 0.2], ['fill', 0.6]], ['the way home', ['home', 0], ['home', 1]], ['the ping game', ['ping', 0.2], ['ping', 0.6]],
-  ['the wanderer', ['wander', 0.2], ['wander', 1]], ['the silence', ['silence', 0], ['silence', 1]], ['the pond at dusk', ['find', 0], ['find', 1]], ['the four shapes', ['spot', 0.2], ['spot', 0.6]], ['the last ring', ['end', 0], ['end', 1]],
+  ['the plain', ['few', 0], ['few', 1]], ['the mouth that opens the second home', ['few', 1], ['second', 0.2]], ['the second home', ['second', 0], ['second', 1]], ['the hillside to dig in', ['dig', 0.2], ['dig', 0.6]],
+  ['the traps at night', ['quiet', 0], ['quiet', 1]], ['the plain with 50 traps', ['trap', 0.2], ['trap', 0.6]], ['the busy night', ['nine', 0], ['nine', 1]], ['the nine burrows', ['visit', 0.2], ['visit', 0.6]],
+  ['the camera', ['pouch', 0], ['pouch', 1]], ['the videos', ['watch', 0.2], ['watch', 0.6]], ['the empty burrow', ['where', 0], ['where', 1]], ['the 400', ['more', 0], ['more', 1]], ['the stripes', ['father', 0.2], ['father', 0.6]], ['the way out', ['end', 0], ['end', 1]],
 ]);
 
-test('hunting stays smooth on a slow phone', async ({ page }) => {
+test('digging stays smooth on a slow phone', async ({ page }) => {
   await openStory(page);
-  await startHunt(page, 'finger');
-  const [speed] = await Promise.all([pictures(page), huntUntil(page, 5, 'finger')]);
-  keepsUp('playing the hunt', speed);
+  await startDig(page, 'finger');
+  const [speed] = await Promise.all([pictures(page), digUntil(page, 0.9, 'finger')]);
+  keepsUp('digging', speed);
 });
 
-test('the rain in the game falls smoothly on a slow phone', async ({ page }) => {
+test('walking with two beams stays smooth on a slow phone', async ({ page }) => {
   await openStory(page);
-  const stop = await makeItRain(page, 'finger');
-  keepsUp('playing with the rain', await pictures(page));
-  // It rained all that time.
-  expect(await level(page)).toBeGreaterThan(0.2);
-  await stop();
+  await toGame(page, 'trap');
+  await listenTwice(page, 'finger');
+  const [speed] = await Promise.all([pictures(page), walkTo(page, 'finger', await shutTrap(page))]);
+  keepsUp('walking with two beams', speed);
 });
 
-test('listening for him stays smooth on a slow phone', async ({ page }) => {
+test('a night of nine burrows stays smooth on a slow phone', async ({ page }) => {
   await openStory(page);
-  await toGame(page, 'ping');
-  await dropThree(page, 'finger');
-  await expect(pingSays(page)).not.toHaveText('');
-  keepsUp('listening for the ping', await pictures(page));
+  await toGame(page, 'visit');
+  for (const i of await bestWay(page)) await press(page, 'finger', burrows, i);
+  keepsUp('the way past nine burrows', await pictures(page));
 });
 
-test('four shapes on the water, and the dive, stay smooth on a slow phone', async ({ page }) => {
+test('a video stays smooth on a slow phone', async ({ page }) => {
   await openStory(page);
-  await toGame(page, 'spot');
-  for (const many of [2, 3, 4]) { await canPick(page, many); await pickOne(page, 'finger', HUMPS); }
-  await canPick(page, 4);
-  keepsUp('four shapes on the water', await pictures(page));
-  await pickOne(page, 'finger', HUMPS);
-  await expect(spotSays(page)).toHaveText(/^All four!/);
-  keepsUp('the dive', await pictures(page));
-});
-
-/* As it will be if the study’s authors say yes, with made-up places and weeks. */
-test.describe('with data', () => {
-  test.use({ baseURL: 'http://localhost:4174' });
-  scrolling([['the map week by week', ['wander', 0.1], ['wander', 1]], ['the map gone quiet', ['silence', 0], ['silence', 1]], ['the map to guess on', ['guess', 0.2], ['guess', 0.6]]]);
-  test('guessing stays smooth on a slow phone', async ({ page }) => {
-    await openStory(page);
-    await toGame(page, 'guess');
-    await page.locator('#guess-picks button').first().click();
-    keepsUp('the next week lights up', await pictures(page));
-  });
+  await toGame(page, 'watch');
+  await press(page, 'finger', '#watch-go');
+  keepsUp('a video', await pictures(page));
 });

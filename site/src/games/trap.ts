@@ -77,6 +77,8 @@ export function mountTrap({ calm, step }: Table): Game {
   go.addEventListener('click', () => {
     if (found) { again(); return; }
     listens++;
+    pad.classList.add('on');
+    intoSight(pad, calm);
     [me.toX, me.toY] = [me.x, me.y];
     const now = listen(me, traps[shut]!, Math.random);
     const before = beams.at(-1);
@@ -106,7 +108,8 @@ export function mountTrap({ calm, step }: Table): Game {
     aim: (x, y) => { [me.toX, me.toY] = [clamp(x * w, 8, w - 8), clamp(y * h, 8, h - 8)]; },
     tap: (dx, dy) => { [me.toX, me.toY] = [clamp(me.x + dx * 26, 8, w - 8), clamp(me.y + dy * 26, 8, h - 8)]; },
   });
-  pad.classList.add('on');
+  // Until somebody has walked or listened, a finger that slides over the picture scrolls the page.
+  pad.addEventListener('click', () => { if (!found) pad.classList.add('on'); });
   pad.addEventListener('keydown', (e) => { if (found) return; if (e.key === 'Enter') { e.preventDefault(); go.click(); } if (e.key === ' ') { e.preventDefault(); look.click(); } });
 
   function drawTrapAbove(g: Ctx, { x, y }: Spot, i: number, size: number): void {

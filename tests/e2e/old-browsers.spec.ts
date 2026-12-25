@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { countDrawing, drawn, openPlatypus, openStory, problemsOn, toPart } from './helpers.ts';
+import { countDrawing, drawn, openWombat, openStory, problemsOn, toPart } from './helpers.ts';
 
 /* A phone, a tablet or a computer whose browser stopped being updated in 2022. We have none here, so what they do not know is taken away from this one. */
 const PARTS = [...readFileSync('site/story.html', 'utf8').matchAll(/data-part="([a-z]+)"/g)].map((m) => m[1]!);
@@ -47,6 +47,8 @@ test('in a browser from 2022 the story looks the same, and every picture moves',
       seen.push(await places(one, '#bar, #now-at, #numbers a, #menu, #menu a, .hold, .scene, .card, .beat, .foot, #keep, .note, .say, .pad, .stage, .do, .do button'));
     }
     expect(seen[1], `${id} at ${p}`).toEqual(seen[0]);
+    // Three of the games rest until somebody does something.
+    if (['trap', 'visit', 'father'].includes(id)) continue;
     const was = await drawn(old);
     await expect.poll(() => drawn(old), `${id} at ${p} moves`).toBeGreaterThan(was + 20);
   }
@@ -60,9 +62,9 @@ test('in a browser from 2022 the front page and the sources look the same', asyn
   const seen: string[][][] = [];
   for (const one of [page, old]) {
     await one.bringToFront();
-    await openPlatypus(one);
-    const front = await places(one, '#menu a, #pond-stage, #intro, #intro > *, #chips button, .tiles li, .tiles img, .tiles :is(h3, p, .go), #curious a');
-    // The dots move with the platypus, and a computer hides the row of names.
+    await openWombat(one);
+    const front = await places(one, '#menu a, #plain-stage, #intro, #intro > *, #chips button, .tiles li, .tiles img, .tiles :is(h3, p, .go), #curious a');
+    // The dots move with the wombat, and a computer hides the row of names.
     await one.locator('#chips button').first().evaluate((b) => { (b as HTMLElement).click(); });
     const card = await places(one, '#parts li.on, #parts li.on :is(h2, p, button, summary), #chips');
     const wide = await one.evaluate(() => [`${document.documentElement.scrollWidth}`]);
@@ -76,19 +78,19 @@ test('in a browser from 2022 the front page and the sources look the same', asyn
 test('one picture that cannot be drawn does not take the others with it', async ({ page }) => {
   const problems = problemsOn(page);
   await page.addInitScript(() => {
-    const { drawImage, createRadialGradient } = CanvasRenderingContext2D.prototype as unknown as Record<string, (this: CanvasRenderingContext2D, ...a: unknown[]) => unknown>;
+    const { drawImage, stroke } = CanvasRenderingContext2D.prototype as unknown as Record<string, (this: CanvasRenderingContext2D, ...a: unknown[]) => unknown>;
     const drew: Record<string, number> = {};
     const partOf = (g: CanvasRenderingContext2D) => g.canvas.closest<HTMLElement>('[data-part]')?.dataset.part ?? '';
     Object.assign(window, { drew });
     Object.assign(CanvasRenderingContext2D.prototype, {
       drawImage(this: CanvasRenderingContext2D, ...a: unknown[]) { drew[partOf(this)] = (drew[partOf(this)] ?? 0) + 1; return drawImage!.apply(this, a); },
-      createRadialGradient(this: CanvasRenderingContext2D, ...a: unknown[]) { if (['zoo', 'hunt'].includes(partOf(this))) throw new Error('not in this browser'); return createRadialGradient!.apply(this, a); },
+      stroke(this: CanvasRenderingContext2D, ...a: unknown[]) { if (['second', 'dig'].includes(partOf(this))) throw new Error('not in this browser'); return stroke!.apply(this, a); },
     });
   });
   await openStory(page);
   const drew = (id: string) => page.evaluate((id) => (window as unknown as { drew: Record<string, number> }).drew[id] ?? 0, id);
   // While one part opens over another, both are on the screen, and one of each two cannot be drawn.
-  for (const [id, other] of [['dry', 'dry'], ['hunt', 'rain']] as const) {
+  for (const [id, other] of [['few', 'few'], ['dig', 'quiet']] as const) {
     await toPart(page, id, 1.5);
     const was = await drew(other);
     await expect.poll(() => drew(other), `${other} moves`).toBeGreaterThan(was + 20);
