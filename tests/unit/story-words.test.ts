@@ -1,5 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { fillPage } from '../../build/pages.ts';
+import type { DataSource, Sourced } from '../../content/schema.ts';
 import { CHAPTERS, isGame, PART_IDS, type PartId } from '../../site/src/tale.ts';
 
 /* Reads the pages themselves, so that a changed sentence is held against the numbers in the sources. */
@@ -37,46 +39,61 @@ test('the bar, the chapter names and the cards on the front page agree', () => {
   });
 });
 
-test('chapters 1 and 2 have the numbers of the sources', () => {
-  expect(says('few')).toContain(`It is the early ${known.few.decade}s. Only ${known.few.left} northern hairy-nosed wombats are left`);
-  expect(says('few')).toContain(`In ${known.cattle.year} a fence keeps the cows out.`);
-  expect(says('second')).toContain(`${known.flight.year}: wombats in the air. The first ${inWords(known.flight.first)} fly ${known.flight.km} kilometres.`);
-  expect(says('second')).toContain(`By the end of ${known.moved.until}, ${known.moved.wombats} wombats have moved in.`);
+test('chapters 1 to 3 have the numbers of the sources', () => {
+  expect(says('shut')).toContain(`Epping Forest in Queensland, ${known.him.year}.`);
+  expect(says('shut')).toContain(`about ${known.traps.perWombat} traps to catch one in a night`);
+  expect(says('shut')).toContain(`He weighs ${known.him.kg} kilograms`);
+  expect(says('few')).toContain(`In the early ${known.few.decade}s only ${known.few.left} of them were left`);
+  expect(says('second')).toContain(`${known.moved.wombats} wombats move in. That is in ${known.moved.from} and ${known.moved.until}.`);
 });
 
-test('chapters 3 to 5 have the numbers of the sources', () => {
-  expect(says('quiet')).toContain(`${known.male.year}. They need a new male.`);
-  expect(says('quiet')).toContain(`about ${known.traps.perWombat} traps to catch one in a night`);
-  expect(says('quiet')).toContain(`He weighs ${known.male.kg} kilograms`);
-  expect(says('nine')).toContain(`One night, ${inWords(known.male.burrows)} burrows.`);
-  expect(says('pouch')).toContain(`Late in ${known.male.year}: a full pouch.`);
-  expect(says('pouch')).toContain(`July ${known.joey.year}. The first little one here in ${inWords(known.joey.firstInYears)} years`);
+test('chapters 4 to 6 have the numbers of the sources', () => {
+  expect(says('nine')).toContain(`One night, ${inWords(known.him.burrows)} burrows.`);
+  expect(says('pouch')).toContain(`Late in ${known.him.year}: look at that pouch.`);
+  expect(says('small')).toContain(`July ${known.joey.year}.`);
+  expect(says('small')).toContain(`The first in ${inWords(known.joey.firstInYears)} years.`);
 });
 
-test('chapters 6 and 7 have the numbers of the sources', () => {
-  expect(says('where')).toContain(`at least ${known.age.years} years`);
-  expect(says('more')).toContain(`October ${known.now.year}.`);
+test('chapter 7 has the numbers of the sources', () => {
+  expect(says('more')).toContain(`at least ${known.age.years} years`);
+  expect(says('more')).toContain(`${known.now.year}: look, another pouch.`);
   expect(says('more')).toContain(`From ${known.few.left} to more than ${known.now.moreThan}. They have ${inWords(known.now.homes)} homes now.`);
+  expect(known.now.about).toBeGreaterThan(known.now.moreThan);
+  expect(CHAPTERS.at(-1)!.name).toBe(`More than ${known.now.moreThan}`);
 });
 
-const everything = [front, story, sources].map(plain).join(' ') + Object.values(panels).flatMap((p) => [...p.facts.map((f) => f.text), p.ours ?? '']).join(' ');
-test('nobody is called a father for sure', () => {
-  // The people who moved him think so, and no page tells of a test.
-  expect(says('pouch')).toContain('The people who moved our wombat think that he is its father.');
-  expect(panels.pouch!.ours).toContain('We found no page that tells of a test');
-  expect(plain(sources)).toContain('So this site says that people think so, and not that it is sure.');
-  expect(says('more')).toContain('Who is its father? Nobody knows yet.');
-  expect(everything).not.toMatch(/\b(his|our wombat’s) (young|joey|child|children|son|daughter|little one)/i);
-  expect(everything).not.toMatch(/he (is|became|was) (a|the) (father|dad)|saved (them|the colony|his kind)/i);
+/* Children read this alone, in class and at the kitchen table. Nothing on the site may start a talk that a teacher or a parent has not chosen.
+   So every word a visitor can meet is read here: the finished pages with their panels, titles and labels, and what the games say. */
+const given = { sourced: panels as Record<string, Sourced>, sources: JSON.parse(readFileSync('content/sources.json', 'utf8')) as DataSource[] };
+const finished = Object.fromEntries(['index', 'story', 'sources'].map((name) => [name, fillPage(page(name), given)]));
+const games = Object.fromEntries(readdirSync('site/src/games').map((name) => [name, readFileSync(`site/src/games/${name}`, 'utf8')]));
+const NEVER = /\b(fathers?|dads?|daddy|paternity|males?|females?|breed\w*|bred|mat(e|es|ed|ing)|pregnan\w*|gender|sex\w*|births?|born|babies|droppings|dung|poo|scats?|wee|fights?|fighting|fought|die|dies|died|dead|deaths?|kill\w*|wip(e|ed|ing) out|genes?|genetics?|girlfriend|wife|charm\w*)\b/gi;
+test('no word on the site leads to a talk that a teacher or a parent has not chosen', () => {
+  for (const [name, text] of [...Object.entries(finished), ...Object.entries(games)]) {
+    // The names of two pages that we link to. What they say there is not ours to change.
+    const ours = text.replaceAll('celebrates birth of rare hairy nose wombat', '').replaceAll('Critically endangered female wombat found', '');
+    expect(ours.match(NEVER) ?? [], name).toEqual([]);
+  }
 });
 
-test('what we cannot know about him is not told', () => {
-  // How he travelled, in which month, and what happened to him later is in no source.
-  expect(says('quiet')).not.toMatch(/\b(fl(y|ies|ew)|plane|truck|drive)/i);
-  expect(says('quiet') + says('nine')).not.toMatch(/January|February|March|April|May|June|July|August|September|October|November|December/);
-  expect(says('where')).toContain('We don’t know.');
-  // There were young ones before him.
-  expect(says('quiet')).toContain('The first years bring new young.');
+test('the numbers do not make anybody ask where the others went', () => {
+  // 15 moved in, and then there were little ones. A smaller number later would need a reason.
+  expect(says('second')).toContain('15 wombats move in.');
+  expect(everything).not.toMatch(/\b(11|eleven|18|eighteen) (wombats|of them)/i);
+});
+
+const everything = Object.values(finished).map(plain).join(' ');
+test('what we do not know about him is not told, and nothing hints at it', () => {
+  // How he travelled, in which month, what he felt, and what happened to him later is in no source.
+  expect(says('shut') + says('second') + says('nine')).not.toMatch(/\b(fl(y|ies|ew|own)|plane|truck|drive)/i);
+  expect(says('shut') + says('nine')).not.toMatch(/January|February|March|April|May|June|July|August|September|October|November|December/);
+  expect(says('nine') + says('small')).not.toMatch(/\b(lonely|afraid|scared|happy|sad|proud|brave|friends?)\b/i);
+  expect(says('more')).toContain('We don’t know.');
+  // His part in the little one is neither told nor denied.
+  expect(everything).not.toMatch(/\b(his|our wombat’s) (young|joey|child|children|son|daughter|little one|family)/i);
+  expect(everything).not.toMatch(/saved (them|the colony|his kind)|not (its|the) parent/i);
+  // There were little ones before him.
+  expect(says('second')).toContain('The first years bring little ones.');
   expect(everything).not.toMatch(/first (young|joey|baby|little one) ever/i);
 });
 
@@ -114,7 +131,10 @@ test('the short texts say no more than the sources in their panels', () => {
     ['fur', card('fur'), 'greyish'],
     ['behind', card('behind'), 'sways from side to side'],
     ['second', says('second'), 'food and water'],
-    ['quiet', says('quiet'), 'for several years'],
+    ['second', says('second'), 'for several years'],
+    ['nine', says('nine'), 'collar'],
+    ['pouch', says('pouch'), 'for months'],
+    ['small', says('small'), 'settling in well'],
   ] as const) {
     expect(text.toLowerCase(), panel).toContain(words);
     expect(panels[panel]!.facts.map((f) => f.text.toLowerCase().replace('walk out', 'walks out').replace('extra food', 'food')).join(' '), panel).toContain(words);

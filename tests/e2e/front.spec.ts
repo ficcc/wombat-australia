@@ -4,8 +4,8 @@ import { drag, faint, no3D, openWombat, problemsOn, shutOut, stray, within } fro
 const NAMES = ['Nose', 'Ears', 'Front claws', 'Legs', 'Fur', 'Behind'] as const;
 const ACTS: Partial<Record<(typeof NAMES)[number], string>> = { Nose: 'Sniff', Ears: 'Listen', 'Front claws': 'Dig', Legs: 'Run', Behind: 'Walk' };
 const CHAPTERS = [
-  ['few', 'Only 35 left', null], ['second', 'A second home', ['dig', 'Dig a burrow']], ['quiet', 'Then it goes quiet', ['trap', 'Find the shut trap']], ['nine', 'His busy night', ['visit', 'Beat the sunrise']],
-  ['pouch', 'Something in a pouch', ['watch', 'Watch the videos']], ['where', 'Where is he now?', null], ['more', 'A new little one', ['father', 'Find the father']],
+  ['shut', 'A trap shuts', ['trap', 'Find the shut trap']], ['few', 'Only 35 left', null], ['second', 'A second home', ['dig', 'Dig a burrow']], ['nine', 'The new one', ['visit', 'Beat the sunrise']],
+  ['pouch', 'Eyes in the dark', ['watch', 'Watch the videos']], ['small', 'Somebody small', null], ['more', 'More than 400', ['hair', 'Match the stripes']],
 ] as const;
 const PARTS = ['nose', 'ears', 'claws', 'legs', 'fur', 'behind'];
 const card = (page: Page) => page.locator('#parts li.on');
@@ -24,7 +24,7 @@ for (const [width, height] of [[1280, 800], [375, 812], [375, 667], [320, 568]] 
     await page.goto('/index.html');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Meet the wombat.');
     await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('#intro')).toContainText('Once there were only 35 left of his kind. This is the true story of one who got a new home.');
+    await expect(page.locator('#intro')).toContainText('Once there were only 35 left of his kind. This is the true story of one who moved. Will he fit in?');
     expect(await page.locator('#plain-still img').evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(300);
     await expect(page.getByRole('link', { name: 'Follow him there' })).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('link', { name: 'Follow him there' })).toHaveAttribute('href', 'story.html');
@@ -46,7 +46,7 @@ test('seven numbered chapters in order, five with a game, each with its own pict
 
 test('a tap on a card’s picture opens its chapter, and a tap on its button opens the game', async ({ page, baseURL }) => {
   await page.goto('/index.html');
-  const second = page.locator('#chapter-cards li').nth(1);
+  const second = page.locator('#chapter-cards li').nth(2);
   await second.locator('img').scrollIntoViewIfNeeded();
   const box = (await second.locator('img').boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);

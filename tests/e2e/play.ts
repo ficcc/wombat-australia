@@ -3,8 +3,8 @@ import { toGame, within } from './helpers.ts';
 
 /* How a child plays the games: with a finger, a mouse or a keyboard. */
 export type Way = 'finger' | 'mouse' | 'keys';
-export type Id = 'dig' | 'trap' | 'visit' | 'watch' | 'father';
-export const IDS: Id[] = ['dig', 'trap', 'visit', 'watch', 'father'];
+export type Id = 'dig' | 'trap' | 'visit' | 'watch' | 'hair';
+export const IDS: Id[] = ['dig', 'trap', 'visit', 'watch', 'hair'];
 export const says = (page: Page, id: Id) => page.locator(`#${id}-say`);
 /** What the picture of a game says about itself. */
 export const read = (page: Page, id: Id) => page.locator(`#${id}-pad`).evaluate((c: HTMLElement) => ({ ...c.dataset }) as Record<string, string>);
@@ -159,19 +159,19 @@ export async function winWatch(page: Page, way: Way): Promise<void> {
   await expect(says(page, 'watch')).toHaveText('Yes! You named all 6. Scientists watched thousands.');
 }
 
-/* ---- Who is the father? ---- */
+/* ---- Who walked by? ---- */
 
 /** Waits until the stripes of this round are there. */
-export const roundIs = (page: Page, i: number) => expect.poll(async () => { const { round, won } = await read(page, 'father'); return `${round} ${won}`; }, within(8_000)).toBe(`${i} false`);
-/** The button that is right: a male, or none of them. */
-export const fatherOf = async (page: Page) => { const i = Number((await read(page, 'father')).father); return i < 0 ? 3 : i; };
-export async function winFather(page: Page, way: Way): Promise<void> {
-  await toGame(page, 'father');
-  for (let i = 0; i < 3; i++) { await roundIs(page, i); await press(page, way, '#father-picks button', await fatherOf(page)); }
-  await expect(says(page, 'father')).toHaveText('Right, none of them! Its father is a male that nobody has tested yet.');
+export const roundIs = (page: Page, i: number) => expect.poll(async () => { const { round, won } = await read(page, 'hair'); return `${round} ${won}`; }, within(8_000)).toBe(`${i} false`);
+/** The button that is right: one of the three, or somebody new. */
+export const whoOf = async (page: Page) => { const i = Number((await read(page, 'hair')).who); return i < 0 ? 3 : i; };
+export async function winHair(page: Page, way: Way): Promise<void> {
+  await toGame(page, 'hair');
+  for (let i = 0; i < 3; i++) { await roundIs(page, i); await press(page, way, '#hair-picks button', await whoOf(page)); }
+  await expect(says(page, 'hair')).toHaveText('Right, none of the three! Somebody new walked by. That is one more to count.');
 }
 
 /* ---- From the first touch to the last words ---- */
 
-export const WINS: Record<Id, (page: Page, way: Way) => Promise<void>> = { dig: winDig, trap: winTrap, visit: winVisit, watch: winWatch, father: winFather };
-export const AGAIN: Record<Id, string> = { dig: 'Dig another one', trap: 'Find another one', visit: 'Play another night', watch: 'Watch six more', father: 'Play again' };
+export const WINS: Record<Id, (page: Page, way: Way) => Promise<void>> = { dig: winDig, trap: winTrap, visit: winVisit, watch: winWatch, hair: winHair };
+export const AGAIN: Record<Id, string> = { dig: 'Dig another one', trap: 'Find another one', visit: 'Play another night', watch: 'Watch six more', hair: 'Play again' };

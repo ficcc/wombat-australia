@@ -119,7 +119,7 @@
   .tall .card { top: auto; bottom: calc(var(--under) + 14px); transform: none; width: min(400px, 44vw); --pad: 18px; padding: 12px var(--pad) 2px; }
   .tall .foot .why > div { max-height: calc(100 * var(--sv) - var(--menu) - 76px); }
   /* Here "Keep scrolling" may need a line of its own. */
-  .tall #few .foot .why > div { max-height: calc(100 * var(--sv) - var(--menu) - 112px); }
+  .tall #shut .foot .why > div { max-height: calc(100 * var(--sv) - var(--menu) - 112px); }
   .tall .beat h3 { font-size: 26px; }
   .tall .beat p { margin-top: 6px; font-size: 16px; line-height: 1.35; }
   .tall .beat[data-chapter]::before { margin-bottom: 4px; font-size: 15px; }

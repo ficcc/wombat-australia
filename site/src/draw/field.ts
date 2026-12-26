@@ -4,7 +4,7 @@ import { keep } from './keep.ts';
 import { drawStars, drawTuft, hourOf, paintSky, paintTrees } from './night.ts';
 import { denseOf, drawWombat, NIGHT, stampWombat, type Tone } from './wombat.ts';
 
-/* The plain where the last ones lived. Chapter 1 has 35 wombats on it, and chapter 7 has 400. */
+/* The plain where the last ones lived. Chapter 2 has 35 wombats on it, and chapter 7 has 400. */
 
 type Ctx = CanvasRenderingContext2D;
 type Size = { w: number; h: number };
@@ -127,48 +127,19 @@ export function drawFew(ctx: Ctx, { w, h }: Size, { p, time, alone }: { p: numbe
   ctx.restore();
 }
 
-const SHADE: Tone = { fur: '#2a1a28', back: '#3d2838', belly: '#1c1019', muzzle: '#33212f', dark: '#1c1019', ear: '#33212f', eye: '#1c1019' };
-/** The camera's picture of 2026: a mother and her young one. Behind them are the three males that are known, and the place of one that nobody has met. */
-function drawPair(ctx: Ctx, { left, right, top, bottom }: Free, p: number, time: number): void {
-  const there = 1 - rise(0.58, 0.64, p);
-  if (there <= 0) return;
-  const [wide, high] = [right - left, bottom - top];
-  const [x, y, long] = [(left + right) / 2, mix(top, bottom, 0.86), Math.min(wide * 0.42, high * 0.62)];
-  const ask = rise(0.3, 0.42, p);
-  if (ask > 0) {
-    const [each, back] = [Math.min(wide * 0.17, long * 0.5), mix(top, bottom, 0.24)];
-    for (let i = 0; i < 4; i++) {
-      const [at, come] = [left + wide * (0.14 + i * 0.24), clamp(ask * 2.2 - i * 0.4) * there];
-      ctx.globalAlpha = come;
-      if (i < 3) drawWombat(ctx, { x: at, y: back, long: each, face: i === 1 ? -1 : 1, tone: SHADE });
-      else {
-        ctx.strokeStyle = '#ffb27a'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
-        ctx.beginPath(); ctx.ellipse(at, back - each * 0.27, each * 0.52, each * 0.32, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
-      }
-      ctx.fillStyle = '#ffb27a'; ctx.font = `600 ${each * 0.4}px "Source Serif 4", Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('?', at, back - each * (i < 3 ? 0.78 : 0.26));
-    }
-  }
-  ctx.globalAlpha = there;
-  drawWombat(ctx, { x: x + long * 0.16, y, long, nose: 0.1 + 0.2 * Math.sin(time * 0.6) });
-  drawWombat(ctx, { x: x - long * 0.62, y: y + long * 0.05, long: long * 0.42, young: true, nose: 0.1 + 0.2 * Math.sin(time * 0.9 + 1) });
-  ctx.globalAlpha = 1;
-}
-
 const MORNING: Tone = { ...NIGHT, back: '#e2c3a4', fur: '#a48f86', belly: '#6d5553' };
-/** The mother and her young one, and then the plain of the first chapter at sunrise: 35 wombats, and more and more until there are 400. */
-export function drawMany(ctx: Ctx, { w, h }: Size, { p, time, alone }: { p: number; time: number; alone: boolean }): void {
+/** The plain of chapter 2 at sunrise: 35 wombats, and more and more until there are 400. */
+export function drawMany(ctx: Ctx, { w, h }: Size, { p, alone }: { p: number; alone: boolean }): void {
   const free = plainOf(w, h, alone);
   // The light comes in small steps, so the land is painted only now and then.
-  const day = Math.round(rise(0, 0.8, p) * 14) / 14;
+  const day = Math.round(mix(0.4, 1, rise(0, 0.8, p)) * 14) / 14;
   ctx.drawImage(keep(ctx, { w, h }, 'morning', day, (g) => paintPlain(g, { w, h }, free.horizon, day)), 0, 0, w, h);
   drawStars(ctx, w, free.horizon, { day });
-  drawPair(ctx, free, p, time);
-  const come = rise(0.76, 0.97, p);
+  const come = rise(0.35, 0.95, p);
   const dense = denseOf(ctx, w);
   const few = herd(free, ...FEW, 12);
   // The first 35 go into the crowd.
-  for (const o of few) { ctx.globalAlpha = rise(0.61, 0.67, p) * (1 - rise(0.76, 0.84, p)); if (ctx.globalAlpha > 0) stampWombat(ctx, { ...o, nose: o.own, tone: MORNING, name: 'morning' }, dense); }
+  for (const o of few) { ctx.globalAlpha = 1 - rise(0.35, 0.6, p); if (ctx.globalAlpha > 0) stampWombat(ctx, { ...o, nose: o.own, tone: MORNING, name: 'morning' }, dense); }
   if (come > 0) for (const o of herd(free, ...MANY, 44)) {
     const there = rise(o.turn * 0.8, o.turn * 0.8 + 0.2, come);
     if (there <= 0) continue;

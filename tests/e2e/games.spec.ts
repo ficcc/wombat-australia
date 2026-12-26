@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { gameLayout, openStory, problemsOn, shutOut, toGame, toPart, within } from './helpers.ts';
-import { AGAIN, bestWay, burrows, clipIs, digUntil, fatherOf, IDS, listen, listenTwice, look, nameOf, pairs, press, read, roundIs, says, shutTrap, startDig, walkTo, WINS, winDig, type Id, type Way } from './play.ts';
+import { AGAIN, bestWay, burrows, clipIs, digUntil, IDS, listen, listenTwice, look, nameOf, pairs, press, read, roundIs, says, shutTrap, startDig, walkTo, whoOf, WINS, winDig, type Id, type Way } from './play.ts';
 
 const NAMED: Record<Way, string> = { finger: 'a finger', mouse: 'the mouse', keys: 'the keyboard' };
 /** Writes down every size that a game's picture has from now on. */
@@ -195,22 +195,22 @@ test('a wrong name gets a hint, and what is read out does not say the name', asy
   await expect(says(page, 'watch')).toHaveText(new RegExp(`^Yes, a ${names[right]!.toLowerCase()}\\. That is 1 of 6\\.$`));
 });
 
-/* ---- Who is the father? ---- */
+/* ---- Who walked by? ---- */
 
-test('a wrong male shows how many stripes he has, and “None of them” is only right when none fits', async ({ page }) => {
+test('a wrong wombat shows how many stripes are the same, and “Somebody new” is only right when none fits', async ({ page }) => {
   await openStory(page);
-  await toGame(page, 'father');
+  await toGame(page, 'hair');
   await roundIs(page, 0);
-  const father = await fatherOf(page);
-  await expect(page.locator('#father-pad')).toHaveAttribute('aria-label', /From its father the young one has stripes \d+, \d+, \d+, \d+\. Male 1 has /);
-  const picks = page.locator('#father-picks button');
-  await expect(picks).toHaveText(['Male 1', 'Male 2', 'Male 3', 'None of them']);
+  const who = await whoOf(page);
+  await expect(page.locator('#hair-pad')).toHaveAttribute('aria-label', /^The hair on the tape has stripes \d+(, \d+){5}\. Wombat 1 has /);
+  const picks = page.locator('#hair-picks button');
+  await expect(picks).toHaveText(['Wombat 1', 'Wombat 2', 'Wombat 3', 'Somebody new']);
   await picks.nth(3).click();
-  await expect(says(page, 'father')).toHaveText('One of them does fit. Look at each stripe again.');
-  await picks.nth((father + 1) % 3).click();
-  await expect(says(page, 'father')).toHaveText(new RegExp(`^Male ${((father + 1) % 3) + 1} has only [123] of the 4 bright stripes\\.$`));
-  await picks.nth(father).click();
-  await expect(says(page, 'father')).toHaveText(`Yes, male ${father + 1} has all four. He is the father.`);
+  await expect(says(page, 'hair')).toHaveText('One of them does fit. Look at each stripe again.');
+  await picks.nth((who + 1) % 3).click();
+  await expect(says(page, 'hair')).toHaveText(new RegExp(`^Wombat ${((who + 1) % 3) + 1} has only [234] of the 6 stripes\\.$`));
+  await picks.nth(who).click();
+  await expect(says(page, 'hair')).toHaveText(`Yes, all 6 are the same. Wombat ${who + 1} walked by.`);
 });
 
 /* ---- Coming and going ---- */
@@ -252,13 +252,13 @@ test('a game left half way waits, and a phone that is turned keeps it', async ({
   await clipIs(page, 0);
   await press(page, 'finger', '#watch-picks button', await nameOf(page));
   await clipIs(page, 1);
-  await toGame(page, 'father');
-  await press(page, 'finger', '#father-picks button', await fatherOf(page));
+  await toGame(page, 'hair');
+  await press(page, 'finger', '#hair-picks button', await whoOf(page));
   await roundIs(page, 1);
   await page.waitForTimeout(300);
   const state = async () => {
-    const [dig, trap, visit, watch, father] = await Promise.all(IDS.map((id) => read(page, id)));
-    return { pushed: dig!.pushed, state: dig!.state, stones: pairs(dig!.stones!).length, shut: trap!.shut, found: trap!.found, done: visit!.done, places: visit!.places, clip: watch!.clip, who: watch!.who, round: father!.round, father: father!.father };
+    const [dig, trap, visit, watch, hair] = await Promise.all(IDS.map((id) => read(page, id)));
+    return { pushed: dig!.pushed, state: dig!.state, stones: pairs(dig!.stones!).length, shut: trap!.shut, found: trap!.found, done: visit!.done, places: visit!.places, clip: watch!.clip, who: watch!.who, round: hair!.round, hair: hair!.who };
   };
   const was = await state();
   expect(was).toMatchObject({ state: 'digging', found: 'false', done: '1', clip: '1', round: '1' });
@@ -323,7 +323,7 @@ test('if the games do not load, the words stay and the page says so', async ({ p
   await expect(page.locator('[data-part="dig"] .lost')).toHaveText('The games did not load. Reload the page to play.');
   await expect(page.locator('#dig-pad, #dig-go').first()).toBeHidden();
   await toPart(page, 'second', 0.7);
-  await expect(page.locator('[data-part="second"] .beat.on h3')).toHaveText('2009: wombats in the air.');
+  await expect(page.locator('[data-part="second"] .beat.on h3')).toHaveText('Then it goes quiet.');
 });
 
 test('the games can be used by everyone', async ({ page }) => {
@@ -332,7 +332,7 @@ test('the games can be used by everyone', async ({ page }) => {
   for (const id of IDS) {
     await toGame(page, id);
     expect(await shutOut(page), id).toEqual([]);
-    if (id === 'visit' || id === 'father') continue;
+    if (id === 'visit' || id === 'hair') continue;
     await press(page, 'keys', `#${id}-go`);
     expect(await shutOut(page), `${id}, begun`).toEqual([]);
   }
@@ -372,7 +372,7 @@ for (const [width, height] of [[1280, 800], [1366, 640], [768, 1024], [375, 812]
     for (const id of IDS) {
       await toGame(page, id);
       expect(await gameLayout(page, id), id).toEqual([]);
-      if (id === 'visit' || id === 'father') continue;
+      if (id === 'visit' || id === 'hair') continue;
       await page.locator(`#${id}-go`).click();
       await page.waitForTimeout(400);
       expect(await gameLayout(page, id), `${id}, begun`).toEqual([]);

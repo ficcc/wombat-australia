@@ -48,7 +48,7 @@ test('in a browser from 2022 the story looks the same, and every picture moves',
     }
     expect(seen[1], `${id} at ${p}`).toEqual(seen[0]);
     // Three of the games rest until somebody does something.
-    if (['trap', 'visit', 'father'].includes(id)) continue;
+    if (['trap', 'visit', 'hair'].includes(id)) continue;
     const was = await drawn(old);
     await expect.poll(() => drawn(old), `${id} at ${p} moves`).toBeGreaterThan(was + 20);
   }
@@ -90,7 +90,7 @@ test('one picture that cannot be drawn does not take the others with it', async 
   await openStory(page);
   const drew = (id: string) => page.evaluate((id) => (window as unknown as { drew: Record<string, number> }).drew[id] ?? 0, id);
   // While one part opens over another, both are on the screen, and one of each two cannot be drawn.
-  for (const [id, other] of [['few', 'few'], ['dig', 'quiet']] as const) {
+  for (const [id, other] of [['few', 'few'], ['dig', 'nine']] as const) {
     await toPart(page, id, 1.5);
     const was = await drew(other);
     await expect.poll(() => drew(other), `${other} moves`).toBeGreaterThan(was + 20);

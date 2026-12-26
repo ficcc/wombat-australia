@@ -133,7 +133,7 @@ export function mountStory(calm: boolean): Story {
   }
 
   /** Where the visitor last was, for when the layout changes under them. */
-  let settled: { part: PartId; p: number } = { part: 'few', p: 0 };
+  let settled: { part: PartId; p: number } = { part: 'shut', p: 0 };
   /** Where they were when the chapters stopped holding still, for when the phone is turned back. */
   let kept = settled;
   function follow(): void {

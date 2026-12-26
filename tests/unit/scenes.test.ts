@@ -39,7 +39,7 @@ test('nine burrows, apart from each other and in the free part of the picture', 
   for (const [w, h] of SCREENS) {
     const free = freeOf(w, h);
     const nine = ninePlaces(w, h);
-    expect(nine).toHaveLength(known.male.burrows);
+    expect(nine).toHaveLength(known.him.burrows);
     for (const p of nine) expect(p.x > free.left && p.x < free.right && p.y > free.top && p.y < free.bottom).toBe(true);
     for (const [i, a] of nine.entries()) for (const b of nine.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(Math.min(free.right - free.left, free.bottom - free.top) * 0.15);
   }

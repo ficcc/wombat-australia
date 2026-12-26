@@ -1,4 +1,69 @@
 {
+  "shut": {
+    "facts": [
+      {
+        "id": "shut-him",
+        "text": "In 2016 a healthy wombat of 31 kilograms was caught at Epping Forest and taken to the Richard Underwood Nature Refuge.",
+        "authors": "Queensland Government",
+        "year": 2024,
+        "title": "Project news",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
+        "where": "The entry of August 2016",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "shut-traps",
+        "text": "From 1985 to 2016 about 50 traps were needed each night to catch one wombat, because these wombats are shy.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "Monitoring and management",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+        "where": "Live trapping",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "shut-check",
+        "text": "A vet checks the health of every wombat that is caught.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "Monitoring and management",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+        "where": "Live trapping",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "shut-far",
+        "text": "The first wombats for the second home were moved 600 kilometres, from Epping Forest to the Richard Underwood Nature Refuge.",
+        "authors": "Queensland Government",
+        "year": 2022,
+        "title": "Wombat fun book",
+        "url": "https://www.qld.gov.au/__data/assets/pdf_file/0019/480124/wombat-fun-book.pdf",
+        "where": "Wombats on the move",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "The traps, the plain and the row of stars are our drawing. We found no page that tells how he travelled."
+  },
+  "trap": {
+    "facts": [
+      {
+        "id": "trap-signal",
+        "text": "When a wombat walks into a trap, the doors at both ends close and a radio signal is sent. The team goes there at once, so that the wombat does not have to wait long.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "Monitoring and management",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+        "where": "Live trapping",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "The real signal went to the park’s headquarters. Walking round to listen from two places is our idea for this game, and we made up where the traps stand."
+  },
   "few": {
     "facts": [
       {
@@ -24,8 +89,19 @@
         "checked": "2026-12-26"
       },
       {
+        "id": "few-more",
+        "text": "By 1986 there were about 70 wombats at Epping Forest again.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "Monitoring and management",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+        "where": "Research programs",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      },
+      {
         "id": "few-risk",
-        "text": "A disease, a fire or a flood could wipe out all of these wombats if they lived in only one place.",
+        "text": "If all of these wombats lived in only one place, one fire, one flood or one disease could reach them all.",
         "authors": "Queensland Government",
         "year": 2022,
         "title": "Wombat fun book",
@@ -60,17 +136,6 @@
         "checked": "2026-12-26"
       },
       {
-        "id": "second-fly",
-        "text": "In 2009 a small group of wombats was flown 600 kilometres to start the new colony.",
-        "authors": "Queensland Government",
-        "year": 2022,
-        "title": "Wombat fun book",
-        "url": "https://www.qld.gov.au/__data/assets/pdf_file/0019/480124/wombat-fun-book.pdf",
-        "where": "Wombats on the move",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      },
-      {
         "id": "second-fifteen",
         "text": "In 2009 and 2010, 15 wombats were moved to the Richard Underwood Nature Refuge.",
         "authors": "Queensland Government",
@@ -80,9 +145,31 @@
         "where": "Richard Underwood Nature Refuge",
         "label": "Government or official data",
         "checked": "2026-12-26"
+      },
+      {
+        "id": "second-first",
+        "text": "The first little one at the refuge was confirmed in March 2011.",
+        "authors": "Queensland Government",
+        "year": 2024,
+        "title": "Project news",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
+        "where": "The entry of December 2011",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "second-quiet",
+        "text": "Later there was no sign of new little ones at the refuge for several years. So it was decided to bring one more wombat from Epping Forest.",
+        "authors": "Queensland Government",
+        "year": 2024,
+        "title": "Project news",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
+        "where": "The entry of August 2016",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
       }
     ],
-    "ours": "The four burrows, the plane and the way the wombats walk in are our drawing."
+    "ours": "The four burrows and the way the wombats walk in are our drawing. There are no lamps in real burrows. Ours go out to show how quiet it became."
   },
   "dig": {
     "facts": [
@@ -122,130 +209,65 @@
     ],
     "ours": "The stones are made up, and so is how warm it is on the way down. A real wombat needs far longer to dig a burrow."
   },
-  "quiet": {
-    "facts": [
-      {
-        "id": "quiet-first",
-        "text": "The first birth at the refuge was confirmed in March 2011.",
-        "authors": "Queensland Government",
-        "year": 2024,
-        "title": "Project news",
-        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "As the dust settles, wombats are born",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "quiet-none",
-        "text": "For several years there was no sign of new young at the refuge. So it was decided to bring another male from Epping Forest.",
-        "authors": "Queensland Government",
-        "year": 2024,
-        "title": "Project news",
-        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "A new male in town",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "quiet-male",
-        "text": "In 2016 a healthy male of 31 kilograms was caught at Epping Forest and taken to the refuge.",
-        "authors": "Queensland Government",
-        "year": 2024,
-        "title": "Project news",
-        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "A new male in town",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "quiet-traps",
-        "text": "From 1985 to 2016 about 50 traps were needed each night to catch one wombat, because these wombats are shy.",
-        "authors": "Queensland Government",
-        "year": 2021,
-        "title": "Monitoring and management",
-        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
-        "where": "Live trapping",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      }
-    ],
-    "ours": "There are no lamps in real burrows. Ours go out to show how quiet it became. The traps are our drawing too."
-  },
-  "trap": {
-    "facts": [
-      {
-        "id": "trap-signal",
-        "text": "When a wombat walks into a trap, the doors at both ends close and a radio signal is sent. The team goes there at once, so that the wombat does not have to wait long.",
-        "authors": "Queensland Government",
-        "year": 2021,
-        "title": "Monitoring and management",
-        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
-        "where": "Live trapping",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "trap-check",
-        "text": "A vet checks the health of every wombat that is caught.",
-        "authors": "Queensland Government",
-        "year": 2021,
-        "title": "Monitoring and management",
-        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
-        "where": "Live trapping",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      }
-    ],
-    "ours": "The real signal went to the park’s headquarters. Walking round to listen from two places is our idea for this game, and we made up where the traps stand."
-  },
   "nine": {
     "facts": [
       {
         "id": "nine-collar",
-        "text": "The new male wore a collar that followed his movements, and night cameras filmed him.",
+        "text": "The new wombat wore a collar that followed his movements, and night cameras filmed him.",
         "authors": "Queensland Government",
         "year": 2024,
         "title": "Project news",
         "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "A new male in town",
+        "where": "The entry of August 2016",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "nine-alone",
+        "text": "Northern hairy-nosed wombats mostly live on their own. But their burrows lie in groups, and four or five wombats can use the same ones.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "About northern hairy-nosed wombats",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/about-northern-hairy-nosed-wombats",
+        "where": "Social behaviour of northern hairy-nosed wombats",
         "label": "Government or official data",
         "checked": "2026-12-26"
       },
       {
         "id": "nine-calm",
-        "text": "The new male explored burrows that others were using, calmly and confidently, and shared a burrow many times.",
+        "text": "The new wombat explored burrows that others were using, calmly and confidently, and shared a burrow many times.",
         "authors": "Queensland Government",
         "year": 2024,
         "title": "Project news",
         "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "A new male in town",
+        "where": "The entry of August 2016",
         "label": "Government or official data",
         "checked": "2026-12-26"
       },
       {
         "id": "nine-night",
-        "text": "The new male was filmed or tracked at nine different burrows in one night.",
+        "text": "The new wombat was filmed or tracked at nine different burrows in one night.",
         "authors": "Queensland Government",
         "year": 2024,
         "title": "Project news",
         "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "A new male in town",
+        "where": "The entry of August 2016",
         "label": "Government or official data",
         "checked": "2026-12-26"
       }
     ],
-    "ours": "Where the nine burrows are, and which one he went to first, is made up. We do not show where real wombats live."
+    "ours": "Where the nine burrows are, and which one he went to first, is made up. So is the wombat that he meets on the way. We do not show where real wombats live."
   },
   "visit": {
     "facts": [
       {
         "id": "visit-night",
-        "text": "The new male was filmed or tracked at nine different burrows in one night.",
+        "text": "The new wombat was filmed or tracked at nine different burrows in one night.",
         "authors": "Queensland Government",
         "year": 2024,
         "title": "Project news",
         "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "A new male in town",
+        "where": "The entry of August 2016",
         "label": "Government or official data",
         "checked": "2026-12-26"
       }
@@ -267,23 +289,12 @@
       },
       {
         "id": "pouch-full",
-        "text": "Late in 2016 the cameras showed that a female had a young one in her pouch. With it there were 11 wombats at the refuge.",
+        "text": "Late in 2016 the cameras at the refuge showed a wombat with a little one in her pouch.",
         "authors": "Queensland Government",
         "year": 2024,
         "title": "Project news",
         "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "A new male in town",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "pouch-father",
-        "text": "The Queensland Government wrote that the young one in the pouch was a sign that the new male had done what they hoped for.",
-        "authors": "Queensland Government",
-        "year": 2024,
-        "title": "Project news",
-        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "A new male in town",
+        "where": "The entry of August 2016",
         "label": "Government or official data",
         "checked": "2026-12-26"
       },
@@ -299,24 +310,24 @@
         "checked": "2026-12-26"
       },
       {
-        "id": "pouch-out",
-        "text": "In July 2017 the young wombat had come out of the pouch, and was staying close to its mother. It was the first in five years, and a minister said it showed that the new male was settling in well.",
+        "id": "pouch-watch",
+        "text": "Before the little one of 2017 was out, wildlife officers watched its mother’s pouch grow for months.",
         "authors": "Kathy McLeish, ABC News",
         "year": 2017,
         "title": "Queensland nature refuge celebrates birth of rare hairy nose wombat",
         "url": "https://www.abc.net.au/news/2017-07-19/first-sighting-of-rare-baby-wombat/8724384",
-        "where": "First six paragraphs",
+        "where": "Third paragraph",
         "label": "News report",
         "checked": "2026-12-26"
       }
     ],
-    "ours": "This is our drawing, not a real video. We found no page that tells of a test to see who the father is. So we say that people think so, and not that it is sure."
+    "ours": "This is our drawing, not a real video. The little moons stand for the months."
   },
   "watch": {
     "facts": [
       {
         "id": "watch-videos",
-        "text": "From December 2016 to May 2017, 32 cameras stood at burrows in the refuge. In 21 of the 6,607 videos wombats did something together.",
+        "text": "From December 2016 to May 2017, 32 cameras stood at burrows in the refuge. They made 6,607 videos.",
         "authors": "Jørgensen and others",
         "year": 2021,
         "title": "Observations on the behaviour of the northern hairy-nosed wombat in a translocated population",
@@ -327,7 +338,7 @@
       },
       {
         "id": "watch-others",
-        "text": "Kangaroos, wallabies and rabbits look for the same food as the wombats. Cameras also help people to notice wild dogs, which hunt wombats.",
+        "text": "Kangaroos, wallabies and rabbits look for the same food as the wombats. Cameras also help people to notice wild dogs, so that the wombats stay safe.",
         "authors": "Queensland Government",
         "year": 2021,
         "title": "Monitoring and management",
@@ -339,7 +350,45 @@
     ],
     "ours": "The videos are our drawing. A fence keeps wild dogs out of the real refuge."
   },
-  "where": {
+  "small": {
+    "facts": [
+      {
+        "id": "small-out",
+        "text": "In July 2017 a little one had come out of the pouch at the refuge, and was staying close to its mother. It was the first one there in five years.",
+        "authors": "Kathy McLeish, ABC News",
+        "year": 2017,
+        "title": "Queensland nature refuge celebrates birth of rare hairy nose wombat",
+        "url": "https://www.abc.net.au/news/2017-07-19/first-sighting-of-rare-baby-wombat/8724384",
+        "where": "First four paragraphs",
+        "label": "News report",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "small-settling",
+        "text": "In July 2017 a minister of Queensland said that the wombat who was brought to the refuge the year before was settling in well.",
+        "authors": "Kathy McLeish, ABC News",
+        "year": 2017,
+        "title": "Queensland nature refuge celebrates birth of rare hairy nose wombat",
+        "url": "https://www.abc.net.au/news/2017-07-19/first-sighting-of-rare-baby-wombat/8724384",
+        "where": "Fourth paragraph",
+        "label": "News report",
+        "checked": "2026-12-26"
+      },
+      {
+        "id": "small-seven",
+        "text": "From 2016 to May 2021 there were seven new little ones at the refuge.",
+        "authors": "Queensland Government",
+        "year": 2024,
+        "title": "Project news",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
+        "where": "The entry of May 2021",
+        "label": "Government or official data",
+        "checked": "2026-12-26"
+      }
+    ],
+    "ours": "The burrows, the lamps and where everybody stands are our drawing."
+  },
+  "more": {
     "facts": [
       {
         "id": "where-28",
@@ -353,41 +402,14 @@
         "checked": "2026-12-26"
       },
       {
-        "id": "where-seven",
-        "text": "From 2016 to May 2021 seven young wombats were born at the refuge.",
-        "authors": "Queensland Government",
-        "year": 2024,
-        "title": "Project news",
-        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-        "where": "Population boom for wombats across Queensland",
-        "label": "Government or official data",
-        "checked": "2026-12-26"
-      }
-    ],
-    "ours": "We looked for news of him until December 2026. If somebody has written more about him, we have not found it."
-  },
-  "more": {
-    "facts": [
-      {
         "id": "more-young",
-        "text": "In October 2026 a young wombat was photographed outside its mother’s pouch at the refuge. Scientists don’t know yet who its father is.",
-        "authors": "EcoNews",
+        "text": "In March 2026 a camera at the refuge photographed a mother with a little one in her pouch.",
+        "authors": "Australian Wildlife Conservancy",
         "year": 2026,
-        "title": "Who’s your daddy? Juvenile wombat’s DNA could solve genetic mystery",
-        "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
-        "where": "First and second paragraphs",
-        "label": "News report",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "more-400",
-        "text": "Just over 400 northern hairy-nosed wombats are alive.",
-        "authors": "EcoNews",
-        "year": 2026,
-        "title": "Who’s your daddy? Juvenile wombat’s DNA could solve genetic mystery",
-        "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
-        "where": "The paragraph that begins with “The Northern Hairy-nosed Wombat”",
-        "label": "News report",
+        "title": "Critically endangered female wombat found with pouch young in QLD",
+        "url": "https://www.australianwildlife.org/news-and-resources/press-release/diary-of-a-wombat",
+        "where": "The part about the first photograph",
+        "label": "Conservation group",
         "checked": "2026-12-26"
       },
       {
@@ -408,59 +430,38 @@
         "year": 2026,
         "title": "Northern hairy-nosed wombats are ‘picky’ with their homes, but they may survive in other habitats",
         "url": "https://www.abc.net.au/news/2026-06-18/northern-hairy-nosed-wombat-radar-burrow-study-results/106811830",
-        "where": "The part about breeding",
-        "label": "News report",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "more-march",
-        "text": "In March 2026 a camera at the refuge had photographed a female with a very small young one in her pouch.",
-        "authors": "Australian Wildlife Conservancy",
-        "year": 2026,
-        "title": "Critically endangered female wombat found with pouch young in QLD",
-        "url": "https://www.australianwildlife.org/news-and-resources/press-release/diary-of-a-wombat",
-        "where": "The part about the first photograph",
-        "label": "Conservation group",
-        "checked": "2026-12-26"
-      },
-      {
-        "id": "more-droppings",
-        "text": "To find out who the father is, scientists will look for the young wombat’s droppings and test the DNA in them.",
-        "authors": "EcoNews",
-        "year": 2026,
-        "title": "Who’s your daddy? Juvenile wombat’s DNA could solve genetic mystery",
-        "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
-        "where": "What the scientists plan to do next",
+        "where": "The part about Dhuny Yumba",
         "label": "News report",
         "checked": "2026-12-26"
       }
     ],
-    "ours": "There are 400 wombats in the last picture. Real ones never come out all together, and they live in three places, not in one."
+    "ours": "We looked for news of him until December 2026. If somebody has written more about him, we have not found it. There are 400 wombats in the last picture. Real ones never come out all together, and they live in three places, not in one."
   },
-  "father": {
+  "hair": {
     "facts": [
       {
-        "id": "father-half",
-        "text": "People have two copies of each gene, one from their mother and one from their father.",
-        "authors": "MedlinePlus Genetics",
-        "title": "What is a gene?",
-        "url": "https://medlineplus.gov/genetics/understanding/basics/gene/",
-        "where": "What is a gene?",
+        "id": "hair-tape",
+        "text": "At Epping Forest people put sticky tape across the way into a burrow. It catches hairs of the wombats that walk by.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "Monitoring and management",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+        "where": "Hair censuses",
         "label": "Government or official data",
         "checked": "2026-12-26"
       },
       {
-        "id": "father-three",
-        "text": "A study in 2024 tested the wombats at the refuge and found only three males. The father of the new young one may be one of them, or a male that nobody has found yet.",
-        "authors": "EcoNews",
-        "year": 2026,
-        "title": "Who’s your daddy? Juvenile wombat’s DNA could solve genetic mystery",
-        "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
-        "where": "Second and third paragraphs",
-        "label": "News report",
+        "id": "hair-who",
+        "text": "Inside a hair is DNA. It tells scientists which wombat the hair is from. Since 2000 they have used hairs to work out how many wombats there are.",
+        "authors": "Queensland Government",
+        "year": 2021,
+        "title": "Monitoring and management",
+        "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+        "where": "Hair censuses",
+        "label": "Government or official data",
         "checked": "2026-12-26"
       }
     ],
-    "ours": "A test looks at which copies a young one got. It works that way for wombats too. But real DNA is far longer than a few stripes, and we made up these wombats and their stripes."
+    "ours": "Real DNA is far longer than a few stripes. We made up these wombats and their stripes."
   }
 }

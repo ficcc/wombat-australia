@@ -12,16 +12,23 @@
     "where": "Control of competitors",
     "checked": "2026-12-26"
   },
-  "flight": {
+  "again": {
+    "year": 1986,
+    "about": 70,
+    "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+    "where": "Research programs",
+    "checked": "2026-12-26"
+  },
+  "apart": {
     "km": 600,
-    "year": 2009,
-    "first": 5,
     "url": "https://www.qld.gov.au/__data/assets/pdf_file/0019/480124/wombat-fun-book.pdf",
     "where": "Wombats on the move",
     "checked": "2026-12-26"
   },
   "moved": {
     "wombats": 15,
+    "first": 5,
+    "from": 2009,
     "until": 2010,
     "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/creating-new-populations",
     "where": "Richard Underwood Nature Refuge",
@@ -35,19 +42,18 @@
     "where": "What does a northern hairy-nosed wombat burrow look like?",
     "checked": "2026-12-26"
   },
-  "birth": {
+  "earlier": {
     "year": 2011,
     "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-    "where": "As the dust settles, wombats are born",
+    "where": "The entry of December 2011",
     "checked": "2026-12-26"
   },
-  "male": {
+  "him": {
     "year": 2016,
     "kg": 31,
     "burrows": 9,
-    "wombatsThen": 11,
     "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-    "where": "A new male in town",
+    "where": "The entry of August 2016",
     "checked": "2026-12-26"
   },
   "traps": {
@@ -68,7 +74,6 @@
   "cameras": {
     "cameras": 32,
     "videos": 6607,
-    "together": 21,
     "from": 2016,
     "to": 2017,
     "url": "https://doi.org/10.1071/AM20010",
@@ -79,7 +84,7 @@
     "young": 7,
     "until": 2021,
     "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/project-news",
-    "where": "Population boom for wombats across Queensland",
+    "where": "The entry of May 2021",
     "checked": "2026-12-26"
   },
   "age": {
@@ -90,18 +95,18 @@
   },
   "now": {
     "year": 2026,
+    "about": 450,
     "moreThan": 400,
-    "males": 3,
-    "tested": 2024,
     "homes": 3,
-    "url": "https://econews.com.au/whos-your-daddy-juvenile-wombats-dna-could-solve-genetic-mystery/",
-    "where": "First to third paragraph, and the one on how many there are",
+    "third": 2024,
+    "url": "https://www.abc.net.au/news/2026-06-18/northern-hairy-nosed-wombat-radar-burrow-study-results/106811830",
+    "where": "First paragraph, and the part about Dhuny Yumba. It says about 450. EcoNews wrote on 23 October 2026 that there are just over 400, so the site says: more than 400.",
     "checked": "2026-12-26"
   },
-  "other": {
-    "about": 450,
-    "url": "https://www.abc.net.au/news/2026-06-18/northern-hairy-nosed-wombat-radar-burrow-study-results/106811830",
-    "where": "First paragraph",
+  "hair": {
+    "since": 2000,
+    "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/northern-hairy-nosed-wombat/northern-hairy-nosed-wombat/monitoring-management",
+    "where": "Hair censuses",
     "checked": "2026-12-26"
   },
   "run": {

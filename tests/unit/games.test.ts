@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import known from '../../content/numbers.json';
 import { scatter } from '../../site/src/draw/canvas.ts';
 import { DEEP, HALF as TUNNEL, LOAD, newDig, pushOut, stepDig, stretch, warmth, wayOut, type Dig } from '../../site/src/games/dig.ts';
-import { HALF, matching, newRound, ROWS } from '../../site/src/games/father.ts';
+import { matching, newRound, ROWS, STRIPES } from '../../site/src/games/hair.ts';
 import { beside, crossing, inBeam, layTraps, listen, TRAPS } from '../../site/src/games/trap.ts';
 import { farOf, layBurrows, NINE, shortest } from '../../site/src/games/visit.ts';
 import { CLIPS, HINTS, LOOKS, NAMES, pickClips } from '../../site/src/games/watch.ts';
@@ -126,7 +126,7 @@ test('only a trap that is near can be opened', () => {
 
 /* ---- Nine before sunrise ---- */
 test('nine burrows with room for a finger between them, on wide pictures and tall ones', () => {
-  expect(NINE).toBe(known.male.burrows);
+  expect(NINE).toBe(known.him.burrows);
   for (const [w, h] of [[760, 600], [345, 390], [290, 260], [700, 260]] as const) for (const seed of seeds.slice(0, 15)) {
     const { start, burrows } = layBurrows(scatter(seed), w / h);
     expect(burrows).toHaveLength(NINE);
@@ -170,22 +170,20 @@ test('neither what can be heard nor a hint gives the name away', () => {
   for (const [who, name] of Object.entries(NAMES) as [keyof typeof NAMES, string][]) for (const text of [LOOKS[who], HINTS[who]]) for (const word of name.toLowerCase().split(' ')) expect(text.toLowerCase()).not.toContain(word);
 });
 
-/* ---- Who is the father? ---- */
-test('half of the young one’s stripes are its mother’s, and exactly one male has all the others', () => {
+/* ---- Who walked by? ---- */
+test('exactly one wombat has all the stripes of the hair, and the others have two, three or four of them', () => {
   for (const seed of seeds) {
     const round = newRound(scatter(seed), true);
-    expect(round.young).toHaveLength(HALF * 2);
-    expect(round.young.filter((r) => round.mother.includes(r))).toHaveLength(HALF);
-    expect(round.rest.some((r) => round.mother.includes(r))).toBe(false);
-    expect(round.males.map((m) => matching(round, m) === HALF)).toEqual([0, 1, 2].map((i) => i === round.father));
-    for (const lane of [round.mother, round.young, ...round.males]) { expect(new Set(lane).size).toBe(HALF * 2); for (const r of lane) expect(r >= 0 && r < ROWS).toBe(true); }
+    expect(round.known.map((k) => matching(round, k) === STRIPES)).toEqual([0, 1, 2].map((i) => i === round.who));
+    for (const [i, k] of round.known.entries()) if (i !== round.who) { expect(matching(round, k)).toBeGreaterThan(1); expect(matching(round, k)).toBeLessThan(5); }
+    for (const lane of [round.tape, ...round.known]) { expect(new Set(lane).size).toBe(STRIPES); for (const r of lane) expect(r >= 0 && r < ROWS).toBe(true); }
   }
 });
 
-test('when none of them fits, each has some of the stripes and none has all', () => {
+test('when it is somebody new, each of the three has some of the stripes and none has all', () => {
   for (const seed of seeds) {
     const round = newRound(scatter(seed), false);
-    expect(round.father).toBe(-1);
-    for (const male of round.males) { expect(matching(round, male)).toBeGreaterThan(0); expect(matching(round, male)).toBeLessThan(HALF); }
+    expect(round.who).toBe(-1);
+    for (const k of round.known) { expect(matching(round, k)).toBeGreaterThan(1); expect(matching(round, k)).toBeLessThan(5); }
   }
 });

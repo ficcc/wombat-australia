@@ -9,14 +9,15 @@ It is one of the [Australian Animal Stories](https://ficcc.github.io/bush-and-bu
 ## What it shows
 
 - **The front page**: a wombat in 3D. Tap a part to see what it does and how we know. Below it are the seven chapters of the story. Devices without 3D get a picture and the same words.
-- **The wombat who moved in** (`story.html`): scroll from the last 35 wombats at Epping Forest to a second home, where no more young ones came, and to the male who was brought there. On the way, dig a burrow, find the trap that shut, visit nine burrows before sunrise, name the animals on camera, and find a father.
+- **The wombat who moved in** (`story.html`): a trap shuts, and one wombat is chosen to move. Scroll from the last 35 wombats at Epping Forest to their second home, and see how he gets on as the new one, until somebody else is the new one there. On the way, find the trap that shut, dig a burrow, visit nine burrows before sunrise, name the animals on camera, and find out from a hair who walked by.
 - **Sources** (`sources.html`): who told us each fact, what the sources disagree on, what we could not find out, and what we made up.
 
 ## What it does not show
 
 - Where these wombats live. They are in danger, and their homes are closed to visitors. Nothing on the site is a map.
-- That he is a father. The Queensland Government thinks so, but we found no page that tells of a test.
-- Where he is now. We found no news of him.
+- Who is related to whom, and other things that are for grown-ups. Children read this site, often without one beside them. The pages we link to tell more.
+- How he travelled. We found no page that tells it.
+- Where he is now. We found no news of him after 2017.
 - A name for him. We did not find one, and do not give him a made-up name.
 
 `tests/unit/story-words.test.ts` fails when a page says one of these things.

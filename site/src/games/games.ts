@@ -3,7 +3,7 @@ import { tryTo, type Frames } from '../frames.ts';
 import type { Story } from '../story.ts';
 import { GAME_IDS, type GameId } from '../tale.ts';
 import { mountDig } from './dig.ts';
-import { mountFather } from './father.ts';
+import { mountHair } from './hair.ts';
 import { mountTrap } from './trap.ts';
 import { mountVisit } from './visit.ts';
 import { mountWatch } from './watch.ts';
@@ -15,7 +15,7 @@ export interface Game {
 /** What every game is given: whether nothing may move by itself, and how sharp its picture may be. */
 export interface Table { calm: boolean; step: () => number }
 
-const GAMES: Record<GameId, (table: Table) => Game> = { dig: mountDig, trap: mountTrap, visit: mountVisit, watch: mountWatch, father: mountFather };
+const GAMES: Record<GameId, (table: Table) => Game> = { trap: mountTrap, dig: mountDig, visit: mountVisit, watch: mountWatch, hair: mountHair };
 
 /** Runs the games that are on show, and only those. */
 export function mountGames(story: Story, frames: Frames, calm: boolean): void {

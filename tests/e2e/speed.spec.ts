@@ -73,9 +73,9 @@ const scrolling = (rows: [name: string, from: Moment, to: Moment][]): void => {
   }
 };
 scrolling([
-  ['the plain', ['few', 0], ['few', 1]], ['the mouth that opens the second home', ['few', 1], ['second', 0.2]], ['the second home', ['second', 0], ['second', 1]], ['the hillside to dig in', ['dig', 0.2], ['dig', 0.6]],
-  ['the traps at night', ['quiet', 0], ['quiet', 1]], ['the plain with 50 traps', ['trap', 0.2], ['trap', 0.6]], ['the busy night', ['nine', 0], ['nine', 1]], ['the nine burrows', ['visit', 0.2], ['visit', 0.6]],
-  ['the camera', ['pouch', 0], ['pouch', 1]], ['the videos', ['watch', 0.2], ['watch', 0.6]], ['the empty burrow', ['where', 0], ['where', 1]], ['the 400', ['more', 0], ['more', 1]], ['the stripes', ['father', 0.2], ['father', 0.6]], ['the way out', ['end', 0], ['end', 1]],
+  ['the traps at night', ['shut', 0], ['shut', 1]], ['the plain with 50 traps', ['trap', 0.2], ['trap', 0.6]], ['the plain', ['few', 0], ['few', 1]], ['the mouth that opens the second home', ['few', 1], ['second', 0.2]],
+  ['the second home', ['second', 0], ['second', 1]], ['the hillside to dig in', ['dig', 0.2], ['dig', 0.6]], ['the new one', ['nine', 0], ['nine', 1]], ['the nine burrows', ['visit', 0.2], ['visit', 0.6]],
+  ['the camera', ['pouch', 0], ['pouch', 1]], ['the videos', ['watch', 0.2], ['watch', 0.6]], ['the home that wakes up', ['small', 0], ['small', 1]], ['the 400', ['more', 0], ['more', 1]], ['the stripes', ['hair', 0.2], ['hair', 0.6]], ['the way out', ['end', 0], ['end', 1]],
 ]);
 
 test('digging stays smooth on a slow phone', async ({ page }) => {

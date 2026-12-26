@@ -89,7 +89,7 @@ test('the whole visit works from the keyboard', async ({ page, isMobile, baseURL
   await expect(heading).toHaveCount(0);
 
   // Each game has a button on its chapter's card, and can be won without a mouse.
-  for (const [name, id] of [['Dig a burrow', 'dig'], ['Find the shut trap', 'trap'], ['Beat the sunrise', 'visit'], ['Watch the videos', 'watch'], ['Find the father', 'father']] as const) {
+  for (const [name, id] of [['Dig a burrow', 'dig'], ['Find the shut trap', 'trap'], ['Beat the sunrise', 'visit'], ['Watch the videos', 'watch'], ['Match the stripes', 'hair']] as const) {
     if (!page.url().includes('index.html')) await page.goto('/index.html');
     await enter(name, page.locator('#chapter-cards'));
     await expect(page).toHaveURL(`${baseURL}/story.html#${id}`);

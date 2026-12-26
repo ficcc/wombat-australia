@@ -63,9 +63,9 @@
   .now { max-width: none; }
 }
 /* Four answers stand in two rows. On a small phone the picture is lower, so that both are on the screen. */
-:is([data-part="watch"], [data-part="father"]) .pad { height: min(52 * var(--sv), 560px); }
-:is([data-part="watch"], [data-part="father"]) .do { min-height: calc(2.9em + 116px); }
-:is([data-part="watch"], [data-part="father"]) .now { min-height: 2.9em; }
+:is([data-part="watch"], [data-part="hair"]) .pad { height: min(52 * var(--sv), 560px); }
+:is([data-part="watch"], [data-part="hair"]) .do { min-height: calc(2.9em + 116px); }
+:is([data-part="watch"], [data-part="hair"]) .now { min-height: 2.9em; }
 /* A phone on its side. */
 @media (max-height: 599px) and (orientation: landscape) {
   .game .hold { padding-block: calc(var(--menu) + 10px) 18px; }

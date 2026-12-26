@@ -1,17 +1,17 @@
 import { expect, test } from 'vitest';
 import { CHAPTERS, GAME_IDS, isGame, PART_IDS, partFor, ringAt, scrollFor, storyAt, type PartId, type Span } from '../../site/src/tale.ts';
 
-const spans = [{ id: 'few', top: 0, height: 4800 }, { id: 'second', top: 4800, height: 2600 }, { id: 'dig', top: 7400, height: 1300 }, { id: 'quiet', top: 8700, height: 2000 }] as Span[];
+const spans = [{ id: 'few', top: 0, height: 4800 }, { id: 'second', top: 4800, height: 2600 }, { id: 'dig', top: 7400, height: 1300 }, { id: 'nine', top: 8700, height: 2000 }] as Span[];
 
 test('a part runs from 0 to 1 while it holds still', () => {
-  expect(storyAt(0, spans, 1000)).toMatchObject({ part: 'few', p: 0, live: 'few', chapter: 0 });
+  expect(storyAt(0, spans, 1000)).toMatchObject({ part: 'few', p: 0, live: 'few', chapter: 1 });
   expect(storyAt(3800, spans, 1000).p).toBe(1);
 });
 
-test('a game belongs to the chapter before it', () => expect(storyAt(7500, spans, 1000)).toMatchObject({ part: 'dig', live: 'dig', chapter: 1 }));
+test('a game belongs to the chapter before it', () => expect(storyAt(7500, spans, 1000)).toMatchObject({ part: 'dig', live: 'dig', chapter: 2 }));
 
 test('going to a moment and asking where we are gives the same moment', () => {
-  for (const part of ['few', 'second', 'quiet'] as const) expect(storyAt(scrollFor({ part, p: 0.5 }, spans, 1000), spans, 1000)).toMatchObject({ part, p: 0.5 });
+  for (const part of ['few', 'second', 'nine'] as const) expect(storyAt(scrollFor({ part, p: 0.5 }, spans, 1000), spans, 1000)).toMatchObject({ part, p: 0.5 });
 });
 
 test('a link to a part opens it, and a link to nothing opens nothing', () => {
@@ -26,10 +26,10 @@ test('a part shorter than the screen is still met when a visitor lands on its to
 });
 
 /* The whole story, at the heights the design gives. */
-const TALL: Record<PartId, number> = { few: 4, second: 4.4, dig: 1.3, quiet: 4.4, trap: 1.3, nine: 4, visit: 1.3, pouch: 4.2, watch: 1.3, where: 3.4, more: 4.2, father: 1.3, end: 2 };
+const TALL: Record<PartId, number> = { shut: 4.4, trap: 1.3, few: 4, second: 4.8, dig: 1.3, nine: 5, visit: 1.3, pouch: 4.2, watch: 1.3, small: 4.2, more: 4.4, hair: 1.3, end: 2 };
 const SCREEN = 800;
 let top = 0;
-const whole: Span[] = PART_IDS.map((id) => { const s = { id, top, height: TALL[id] * SCREEN }; top += s.height; return s; });
+const whole: Span[] = PART_IDS.map((id) => { const s = { id, top, height: Math.round(TALL[id] * SCREEN) }; top += s.height; return s; });
 const every = (fn: (y: number) => void) => { for (let y = 0; y <= top - SCREEN; y += 7) fn(y); };
 
 test('every part is met once, in order, and runs from 0 to 1', () => {
@@ -46,8 +46,8 @@ test('every part is met once, in order, and runs from 0 to 1', () => {
 });
 
 test('seven chapters, and every game is in the one before it', () => {
-  expect(CHAPTERS.map((c) => c.id)).toEqual(['few', 'second', 'quiet', 'nine', 'pouch', 'where', 'more']);
-  expect(GAME_IDS.map((id) => storyAt(scrollFor({ part: id, p: 0.5 }, whole, SCREEN), whole, SCREEN).chapter)).toEqual([1, 2, 3, 4, 6]);
+  expect(CHAPTERS.map((c) => c.id)).toEqual(['shut', 'few', 'second', 'nine', 'pouch', 'small', 'more']);
+  expect(GAME_IDS.map((id) => storyAt(scrollFor({ part: id, p: 0.5 }, whole, SCREEN), whole, SCREEN).chapter)).toEqual([0, 2, 3, 4, 6]);
   expect(PART_IDS.filter(isGame)).toEqual([...GAME_IDS]);
   expect(storyAt(top, whole, SCREEN)).toMatchObject({ part: 'end', chapter: 6, live: 'end' });
 });

@@ -7,7 +7,7 @@ import { countDrawing, drawn, faint, openStory, shutOut, toPart, withAddressBar 
 /* The parts, chapters and sentences come from the page itself, so every new chapter is tested as soon as it is written. */
 const html = readFileSync('site/story.html', 'utf8');
 const PARTS = [...html.matchAll(/data-part="([a-z]+)"/g)].map((m) => m[1]!);
-const GAMES = ['dig', 'trap', 'visit', 'watch', 'father'];
+const GAMES = ['trap', 'dig', 'visit', 'watch', 'hair'];
 const LEGS = PARTS.filter((id) => !GAMES.includes(id));
 const CHAPTERS = [...html.matchAll(/<section class="chapter" id="([a-z]+)"/g)].map((m) => m[1]!);
 const NAMES = [...html.matchAll(/aria-label="Chapter \d: ([^"]+)"/g)].map((m) => m[1]!);
@@ -62,10 +62,8 @@ for (const id of LEGS) test(`the picture of ${id} goes along with its words`, as
   await openStory(page);
   const seen: number[][] = [];
   for (const p of [0.02, 0.5, 0.98]) { await toPart(page, id, p); await page.waitForTimeout(120); seen.push(await small(page, id)); }
-  // Where nobody comes, only the moon goes by.
-  const least = id === 'where' ? 0.0005 : 0.002;
-  expect(unlike(seen[0]!, seen[1]!), 'the first half').toBeGreaterThan(least);
-  expect(unlike(seen[1]!, seen[2]!), 'the second half').toBeGreaterThan(least);
+  expect(unlike(seen[0]!, seen[1]!), 'the first half').toBeGreaterThan(0.002);
+  expect(unlike(seen[1]!, seen[2]!), 'the second half').toBeGreaterThan(0.002);
 });
 
 test('chapter 4 lights up one burrow after another, nine in all, and says that it is not a map', async ({ page }) => {
@@ -75,7 +73,7 @@ test('chapter 4 lights up one burrow after another, nine in all, and says that i
     const [w, h] = await picture.evaluate((c) => [c.clientWidth, c.clientHeight] as const);
     return picture.evaluate((c: HTMLCanvasElement, places) => places.map(({ x, y }) => { const k = c.width / c.clientWidth; const [r, , b] = c.getContext('2d')!.getImageData(x * k, y * k, 1, 1).data; return r! - b! > 70; }), ninePlaces(w, h));
   };
-  await toPart(page, 'nine', 0.75);
+  await toPart(page, 'nine', 0.85);
   await expect.poll(async () => { const now = await lit(); return now[0] && !now[8]; }).toBe(true);
   await toPart(page, 'nine', 0.99);
   // He stands on the last one himself.
@@ -95,7 +93,7 @@ test('at the end the menu takes the place of the bar, and every link is there', 
   await last.getByRole('link', { name: 'Back to the chapters' }).click();
   await expect(page.locator('#chapters')).toBeInViewport();
   await page.goBack();
-  await toPart(page, 'father', 0.5);
+  await toPart(page, 'hair', 0.5);
   await expect(page.locator('#bar')).toBeVisible();
 });
 
@@ -105,7 +103,7 @@ for (const [width, height] of [[1280, 800], [375, 812], [320, 568], [812, 375]] 
     await page.setViewportSize({ width, height });
     await openStory(page);
     const [bar, menu] = [page.locator('#bar'), page.locator('#menu')];
-    for (const [id, p] of [['few', 0], ['more', 0.5], ['father', 0.3], ['father', 1.3], ['father', 1.9]] as const) {
+    for (const [id, p] of [['few', 0], ['more', 0.5], ['hair', 0.3], ['hair', 1.3], ['hair', 1.9]] as const) {
       await toPart(page, id, p);
       await expect(bar, `${id} at ${p}`).toBeVisible();
       await expect(menu, `${id} at ${p}`).toHaveCSS('opacity', '0');
@@ -342,7 +340,7 @@ test('a small phone turned on its side shows the same chapter from its name on, 
   expect(was).toHaveLength(1);
   await turn(640, 280);
   const at = await heading(page, 'second');
-  expect(at, JSON.stringify(at)).toMatchObject({ clear: true, seen: true, now: 'Chapter 2: A second home' });
+  expect(at, JSON.stringify(at)).toMatchObject({ clear: true, seen: true, now: 'Chapter 3: A second home' });
   for (const beat of await page.locator('[data-part="second"] .beat').all()) await expect(beat).toHaveCSS('opacity', '1');
   await turn(360, 640);
   await expect.poll(() => seen(page)).toEqual(was);
@@ -398,7 +396,7 @@ test('by keyboard, every control that gets focus is on show, forwards and backwa
 
 test('focus on something in a scene that is only half open opens it, forwards and backwards', async ({ page }) => {
   await openStory(page);
-  for (const [from, p, to] of [['second', 1.7, 'dig'], ['second', 1.3, 'second'], ['father', 1.8, 'end'], ['father', 1.2, 'father']] as const) {
+  for (const [from, p, to] of [['second', 1.7, 'dig'], ['second', 1.3, 'second'], ['hair', 1.8, 'end'], ['hair', 1.2, 'hair']] as const) {
     await toPart(page, from, p);
     await expect(page.locator('#ring'), `${from} at ${p}`).toBeVisible();
     await page.locator(`[data-part="${to}"] :is(summary, .doors a)`).first().focus();

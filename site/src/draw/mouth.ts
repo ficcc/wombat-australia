@@ -4,7 +4,7 @@ import { keep } from './keep.ts';
 import { drawMoon, drawStars, drawTuft, hourOf, paintSky, paintTrees } from './night.ts';
 import { drawWombat } from './wombat.ts';
 
-/* One burrow: chapter 6 looks at it from outside, and the end looks out of it. */
+/* One burrow: chapter 7 looks at it from outside, and the end looks out of it. */
 
 type Ctx = CanvasRenderingContext2D;
 type Size = { w: number; h: number };

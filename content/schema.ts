@@ -38,4 +38,4 @@ export const PARTS = ['nose', 'ears', 'claws', 'legs', 'fur', 'behind'] as const
 export type Part = (typeof PARTS)[number];
 
 /** Every chapter and game that says how we know, in the order of the page. */
-export const WHYS = ['few', 'second', 'dig', 'quiet', 'trap', 'nine', 'visit', 'pouch', 'watch', 'where', 'more', 'father'] as const;
+export const WHYS = ['shut', 'trap', 'few', 'second', 'dig', 'nine', 'visit', 'pouch', 'watch', 'small', 'more', 'hair'] as const;

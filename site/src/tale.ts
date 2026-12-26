@@ -1,15 +1,15 @@
 import { clamp } from './draw/canvas.ts';
 
 /** Every part of the story, in the order of the page: the chapters, the games between them, and the end. */
-export const PART_IDS = ['few', 'second', 'dig', 'quiet', 'trap', 'nine', 'visit', 'pouch', 'watch', 'where', 'more', 'father', 'end'] as const;
+export const PART_IDS = ['shut', 'trap', 'few', 'second', 'dig', 'nine', 'visit', 'pouch', 'watch', 'small', 'more', 'hair', 'end'] as const;
 export type PartId = (typeof PART_IDS)[number];
-export const GAME_IDS = ['dig', 'trap', 'visit', 'watch', 'father'] as const;
+export const GAME_IDS = ['trap', 'dig', 'visit', 'watch', 'hair'] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export const isGame = (id: PartId): id is GameId => (GAME_IDS as readonly string[]).includes(id);
 
 export const CHAPTERS: { id: PartId; name: string }[] = [
-  { id: 'few', name: 'Only 35 left' }, { id: 'second', name: 'A second home' }, { id: 'quiet', name: 'Then it goes quiet' }, { id: 'nine', name: 'His busy night' },
-  { id: 'pouch', name: 'Something in a pouch' }, { id: 'where', name: 'Where is he now?' }, { id: 'more', name: 'A new little one' },
+  { id: 'shut', name: 'A trap shuts' }, { id: 'few', name: 'Only 35 left' }, { id: 'second', name: 'A second home' }, { id: 'nine', name: 'The new one' },
+  { id: 'pouch', name: 'Eyes in the dark' }, { id: 'small', name: 'Somebody small' }, { id: 'more', name: 'More than 400' },
 ];
 
 /** Where a part is on the page. */

@@ -1,9 +1,9 @@
 import { byId } from './dom.ts';
 import { drawNight } from './draw/above.ts';
 import { drawPouch } from './draw/camera.ts';
-import { clamp, fitCanvas, type Paper } from './draw/canvas.ts';
+import { clamp, fitCanvas, mix, type Paper } from './draw/canvas.ts';
 import { drawFew, drawMany } from './draw/field.ts';
-import { drawCatch, drawLamps, drawSecond } from './draw/home.ts';
+import { drawAwake, drawCatch, drawSecond } from './draw/home.ts';
 import { drawEnd, drawWhere } from './draw/mouth.ts';
 import { tryTo, type Frames } from './frames.ts';
 import type { Story } from './story.ts';
@@ -12,25 +12,32 @@ import type { PartId } from './tale.ts';
 /** Draws one moment of a chapter: p is how far through it we are. */
 export type Painter = (ctx: CanvasRenderingContext2D, at: { w: number; h: number; p: number; time: number; calm: boolean }) => void;
 
-/** The lights in the burrows go out. After a moment of dark there is another plain, full of traps. */
-const quiet: Painter = (ctx, { w, h, p, time, calm }) => {
-  const [first, dark] = [p < 0.335, clamp(1 - Math.abs(p - 0.335) / 0.05)];
-  if (first) drawLamps(ctx, { w, h }, { p: clamp(p / 0.26), time, alone: calm }); else drawCatch(ctx, { w, h }, { p: clamp((p - 0.34) / 0.6), time, alone: calm });
-  if (dark > 0) { ctx.fillStyle = `rgb(16 8 14 / ${dark})`; ctx.fillRect(0, 0, w, h); }
+/** A moment of dark between two pictures of one chapter, so that only one of them is drawn at a time. */
+const dark = (ctx: CanvasRenderingContext2D, w: number, h: number, p: number, cuts: number[]): void => {
+  const most = Math.max(...cuts.map((at) => clamp(1 - Math.abs(p - at) / 0.05)));
+  if (most > 0) { ctx.fillStyle = `rgb(16 8 14 / ${most})`; ctx.fillRect(0, 0, w, h); }
+};
+/** The burrow with nobody in front of it, then what a camera saw in 2026, then the morning with all of them. */
+const more: Painter = (ctx, { w, h, p, time, calm }) => {
+  const cuts = [0.335, 0.655];
+  if (p < cuts[0]!) drawWhere(ctx, { w, h }, { p: p / cuts[0]!, time, alone: calm });
+  else if (p < cuts[1]!) drawPouch(ctx, { w, h }, { p: mix(0.2, 0.64, (p - cuts[0]!) / 0.32), time, alone: calm });
+  else drawMany(ctx, { w, h }, { p: (p - cuts[1]!) / 0.33, alone: calm });
+  dark(ctx, w, h, p, cuts);
 };
 
 export const PAINTERS: Partial<Record<PartId, Painter>> = {
+  shut: (ctx, { w, h, p, time, calm }) => drawCatch(ctx, { w, h }, { p, time, alone: calm }),
   few: (ctx, { w, h, p, time, calm }) => drawFew(ctx, { w, h }, { p, time, alone: calm }),
   second: (ctx, { w, h, p, time, calm }) => drawSecond(ctx, { w, h }, { p, time, alone: calm }),
-  quiet,
   nine: (ctx, { w, h, p, time, calm }) => drawNight(ctx, { w, h }, { p, time, alone: calm }),
-  pouch: (ctx, { w, h, p, time, calm }) => drawPouch(ctx, { w, h }, { p, time, alone: calm }),
-  where: (ctx, { w, h, p, time, calm }) => drawWhere(ctx, { w, h }, { p, time, alone: calm }),
-  more: (ctx, { w, h, p, time, calm }) => drawMany(ctx, { w, h }, { p, time, alone: calm }),
+  pouch: (ctx, { w, h, p, time, calm }) => drawPouch(ctx, { w, h }, { p, time, alone: calm, moons: 8 }),
+  small: (ctx, { w, h, p, time, calm }) => drawAwake(ctx, { w, h }, { p, time, alone: calm }),
+  more,
   end: (ctx, { w, h, p, time, calm }) => drawEnd(ctx, { w, h }, { p, time, alone: calm }),
 };
 /** The moment shown when nothing may move. */
-export const STILL_AT: Partial<Record<PartId, number>> = { few: 0.62, second: 1, quiet: 0.78, nine: 1, pouch: 1, where: 0.62, more: 1, end: 1 };
+export const STILL_AT: Partial<Record<PartId, number>> = { shut: 0.55, few: 0.62, second: 0.62, nine: 1, pouch: 0.5, small: 1, more: 1, end: 1 };
 const STILL_TIME = 20;
 
 /** Draws the chapters that can be seen, and only those. */

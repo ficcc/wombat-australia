@@ -26,15 +26,15 @@ test('it says who told us each fact, with a link to the page and the place on it
 test('it says what the sources disagree on, and what this site says', async ({ page }) => {
   await page.goto('/sources.html');
   const part = page.locator('section', { has: page.getByRole('heading', { name: DISAGREE }) });
-  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['How many are there today?', 'Was there never a young one before?']);
+  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['How many are there today?', 'Which little one was seen first?']);
   await expect(part).toContainText('So this site says: more than 400.');
-  await expect(part).toContainText('So this site says that the first years brought new young, and that then there was no sign of any for several years.');
+  await expect(part).toContainText('So this site says that the first years brought little ones, and that then there was no sign of any for several years.');
 });
 
 test('it says what we could not find out, and gives him no name', async ({ page }) => {
   await page.goto('/sources.html');
   const part = page.locator('section', { has: page.getByRole('heading', { name: UNKNOWN }) });
-  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['Is he a father?', 'Where is he now?', 'Does he have a name?']);
+  await expect(part.getByRole('heading', { level: 3 })).toHaveText(['Where is he now?', 'How did he travel?', 'Does he have a name?']);
   await expect(part).toContainText('We don’t give him a made-up name.');
 });
 

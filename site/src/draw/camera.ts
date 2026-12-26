@@ -4,7 +4,7 @@ import { keep } from './keep.ts';
 import { drawTuft } from './night.ts';
 import { CAMERA, drawWombat } from './wombat.ts';
 
-/* What a night camera sees: chapter 5 and its game. */
+/* What a night camera sees: chapter 5 and its game, and a moment of chapter 7. */
 
 type Ctx = CanvasRenderingContext2D;
 type Size = { w: number; h: number };
@@ -38,27 +38,38 @@ export function drawFinder(g: Ctx, { x, y, w, h }: { x: number; y: number; w: nu
   g.beginPath(); g.arc(x + long * 0.7, y + long * 0.7, Math.max(4, long * 0.13), 0, TAU); g.fill();
 }
 
-export function drawPouch(ctx: Ctx, { w, h }: Size, { p, time, alone }: { p: number; time: number; alone: boolean }): void {
+/** She walks by and stops. With moons, her pouch then grows month by month. */
+export function drawPouch(ctx: Ctx, { w, h }: Size, { p, time, alone, moons = 0 }: { p: number; time: number; alone: boolean; /** How many months are shown. */ moons?: number }): void {
   const { left, right, top, bottom } = freeOf(w, h, alone);
   const [x, ground, wide] = [mix(left, right, 0.55), mix(top, bottom, 0.8), Math.min(right - left, (bottom - top) * 1.35)];
   // The camera's light comes on when something moves.
   ctx.drawImage(keep(ctx, { w, h }, 'seen', Math.round(x), (g) => paintSeen(g, { w, h }, x, ground, wide)), 0, 0, w, h);
-  const long = wide * 0.46;
-  const come = rise(0.03, 0.24, p);
-  const at = mix(x - wide * 0.42, x + wide * 0.12, come);
-  const steps = come > 0 && come < 1 ? 1 : 0;
-  // The young one comes out behind her.
-  const out = rise(0.7, 0.88, p);
-  const young = { x: mix(x - wide * 0.46, at - long * 0.66, out), y: ground + wide * 0.015, long: long * 0.44 };
+  const long = wide * 0.52;
+  const come = rise(0.03, 0.26, p);
+  const at = mix(x - wide * 0.42, x + wide * 0.1, come);
+  const months = moons * clamp((p - 0.7) / 0.26);
+  const pouch = moons ? mix(0.5, 1.15, months / moons) * rise(0.3, 0.44, p) : rise(0.3, 0.6, p);
   ctx.save();
   // Whoever is still in the burrow is hidden by the dark.
   ctx.beginPath(); ctx.rect(x - wide * 0.6, 0, w, h); ctx.clip();
-  if (out > 0) { ctx.globalAlpha = rise(0, 0.25, out); drawWombat(ctx, { ...young, step: young.x / (young.long * 0.6), walk: out < 1 ? 1 : 0, young: true, tone: CAMERA, shine: true, nose: 0.1 }); ctx.globalAlpha = 1; }
   ctx.globalAlpha = rise(0, 0.12, come + (alone ? 1 : 0));
-  drawWombat(ctx, { x: at, y: ground, long, step: at / (long * 0.6), walk: steps, tone: CAMERA, shine: true, pouch: rise(0.3, 0.46, p) * (1 - rise(0.62, 0.7, p)), nose: come < 1 ? 0.2 : 0.55 + 0.45 * Math.sin(time * 0.6) });
+  drawWombat(ctx, { x: at, y: ground, long, step: at / (long * 0.6), walk: come > 0 && come < 1 ? 1 : 0, tone: CAMERA, shine: true, pouch, nose: come < 1 ? 0.2 : 0.55 + 0.45 * Math.sin(time * 0.6) });
   ctx.restore();
+  // The eye is led to the pouch, for a moment.
+  const show = rise(0.36, 0.44, p) * (1 - rise(0.58, 0.66, p));
+  if (show > 0) { ctx.strokeStyle = `rgb(255 178 122 / ${0.9 * show})`; ctx.lineWidth = 2.5; ctx.setLineDash([7, 7]); ctx.beginPath(); ctx.ellipse(at - long * 0.1, ground - long * 0.09, long * 0.26, long * 0.15, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
   const room = Math.min(18, wide * 0.03);
   drawFinder(ctx, { x: left + room, y: top + room, w: right - left - room * 2, h: bottom - top - room * 2 }, time);
+  if (!moons || p < 0.64) return;
+  // A moon for each month. One after the other is full.
+  const [r, gap] = [Math.min(15, wide * 0.026), Math.min(46, wide * 0.085)];
+  ctx.globalAlpha = rise(0.64, 0.7, p);
+  for (let i = 0; i < moons; i++) {
+    const [mx, my] = [(left + right) / 2 + (i - (moons - 1) / 2) * gap, top + room * 2 + r * 1.6];
+    ctx.strokeStyle = 'rgb(235 245 238 / .6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, my, r, 0, TAU); ctx.stroke();
+    ctx.fillStyle = '#eef5ee'; ctx.beginPath(); ctx.arc(mx, my, r * clamp(months - i), 0, TAU); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
 }
 
 /* ---- The animals of the game. Each is 100 long in its own numbers and looks to the right. ---- */
