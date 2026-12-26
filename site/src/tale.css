@@ -87,8 +87,6 @@
 .tall .foot.doors { margin-top: 18px; padding-bottom: 12px; border: 0; }
 /* When the words have gone, the picture goes on alone. */
 .tall .hushed .card { opacity: 0; pointer-events: none; }
-.tall .beat.big { align-self: center; }
-.tall .beat.big h3 { font-size: clamp(38px, 4.4vw, 64px); }
 .tall .note { position: absolute; z-index: 1; left: 66.5%; bottom: calc(var(--under) + 14px); transform: translateX(-50%); width: max-content; max-width: 58%; padding: 5px 16px; border-radius: 18px; background: rgb(26 16 24 / .86); font-size: 16px; text-align: center; transition: opacity .3s; }
 .tall .off .note, .tall .leg:not(.going) .note { opacity: 0; }
 
@@ -123,7 +121,6 @@
   .tall .beat h3 { font-size: 26px; }
   .tall .beat p { margin-top: 6px; font-size: 16px; line-height: 1.35; }
   .tall .beat[data-chapter]::before { margin-bottom: 4px; font-size: 15px; }
-  .tall .beat.big h3 { font-size: 34px; }
   .tall .note { left: var(--edge); right: auto; top: calc(var(--menu) + 10px); bottom: auto; transform: none; max-width: 48vw; padding: 5px 14px; font-size: 15px; text-align: left; }
   .tall .foot { margin-top: 4px; }
   .tall .foot.doors { margin-top: 8px; padding-bottom: 4px; }

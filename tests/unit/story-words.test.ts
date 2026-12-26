@@ -92,6 +92,9 @@ test('what we do not know about him is not told, and nothing hints at it', () =>
   // His part in the little one is neither told nor denied.
   expect(everything).not.toMatch(/\b(his|our wombat’s) (young|joey|child|children|son|daughter|little one|family)/i);
   expect(everything).not.toMatch(/saved (them|the colony|his kind)|not (its|the) parent/i);
+  // No reason ties the quiet years to his coming: a child would ask how one more wombat helps. Chapter 2 tells why wombats are moved.
+  expect(says('second')).toContain('For several years there is no sign of a little one. In 2016 one more wombat arrives.');
+  expect(everything).not.toMatch(/\b(so|that is why|because)\b[^.]*\b(one more|another|a new) wombat/i);
   // There were little ones before him.
   expect(says('second')).toContain('The first years bring little ones.');
   expect(everything).not.toMatch(/first (young|joey|baby|little one) ever/i);
