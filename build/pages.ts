@@ -9,8 +9,8 @@ const plain = (text: string): string => text.replace(/[&<>"]/g, (c) => LETTERS[c
 const link = (url: string, words: string): string => `<a href="${plain(url)}">${plain(words)}</a>`;
 const by = (f: Fact): string => `${f.authors}${f.year ? `, ${f.year}` : ''}`;
 
-/** In a panel the first half of a study's long title is enough. The sources page has all of it. */
-const factLine = (f: Fact): string => `<p>${plain(f.text)} ${link(f.url, `${by(f)}: ${f.title.split(': ')[0]!}`)}</p>`;
+/** In a panel the first half of a long title is enough. The sources page has all of it. */
+const factLine = (f: Fact): string => `<p>${plain(f.text)} ${link(f.url, `${by(f)}: ${f.title.split(/: |, but /)[0]!}`)}</p>`;
 
 /** The "How do we know?" panel. Made when the site is built, so it needs no JavaScript. */
 function whyPanel({ facts, ours }: Sourced): string {
