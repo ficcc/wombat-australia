@@ -93,6 +93,7 @@ test('the end says what to do, and where to go next', () => {
     ['Tell WomSAT', 'https://www.womsat.org.au/womsat/'],
     ['Meet a platypus', 'https://ficcc.github.io/platypus-australia/'],
     ['Meet a whale', 'https://ficcc.github.io/humpbacks-australia/'],
+    ['All our animals', 'https://ficcc.github.io/bush-and-burrow/'],
     ['Back to the chapters', 'index.html#chapters'],
   ]);
 });

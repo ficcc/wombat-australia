@@ -4,7 +4,7 @@
 
 A free website for children aged 7 to 12. It has a wombat in 3D to spin around, and the true story of one northern hairy-nosed wombat who was moved to a new home in 2016. Every fact links to its source.
 
-It is a sister of [Humpback whales around Australia](https://ficcc.github.io/humpbacks-australia/) and [Platypuses of Tidbinbilla](https://ficcc.github.io/platypus-australia/).
+It is one of the [Australian Animal Stories](https://ficcc.github.io/bush-and-burrow/), and a sister of [Humpback whales around Australia](https://ficcc.github.io/humpbacks-australia/) and [Platypuses of Tidbinbilla](https://ficcc.github.io/platypus-australia/).
 
 ## What it shows
 

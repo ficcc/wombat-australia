@@ -57,13 +57,14 @@ test('a tap on a card’s picture opens its chapter, and a tap on its button ope
   await expect(page).toHaveURL(`${baseURL}/story.html#dig`);
 });
 
-test('curious people can get to the sources, to the platypus and to the whale', async ({ page }) => {
+test('curious people can get to the sources and to the other animals', async ({ page }) => {
   await page.goto('/index.html');
   const more = page.locator('#curious');
   await expect(more.getByRole('link', { name: 'Sources' })).toHaveAttribute('href', 'sources.html');
   await expect(more).toContainText('Where every fact comes from.');
   await expect(more.getByRole('link', { name: 'Meet a platypus who went home' })).toHaveAttribute('href', 'https://ficcc.github.io/platypus-australia/');
   await expect(more.getByRole('link', { name: 'Meet a whale who swam 6,200 km' })).toHaveAttribute('href', 'https://ficcc.github.io/humpbacks-australia/');
+  await expect(more.getByRole('link', { name: 'Australian Animal Stories' })).toHaveAttribute('href', 'https://ficcc.github.io/bush-and-burrow/');
 });
 
 test('the cards leave no gap at the end of a row', async ({ page }) => {
